@@ -1,0 +1,7 @@
+[
+  { "id": "r1", "productHandle": "heavy-hoodie", "name": "Salma", "rating": 5, "comment": "Thick and warm, the hood keeps its shape. I took an M and it fits loose like the photos.", "createdAt": "2026-10-30T18:20:00Z" },
+  { "id": "r2", "productHandle": "heavy-hoodie", "name": "Youssef", "rating": 4, "comment": "Très bonne qualité. Les manches sont un peu longues pour moi.", "createdAt": "2026-10-31T09:05:00Z" },
+  { "id": "r3", "productHandle": "essential-tee", "name": "Imane", "rating": 5, "comment": "الخامة ممتازة ولم يتغير المقاس بعد الغسيل.", "createdAt": "2026-10-12T12:40:00Z" },
+  { "id": "r4", "productHandle": "wide-cargo-pant", "name": "Karim", "rating": 4, "comment": "Great cut. Order your usual waist size, the leg is wide on purpose.", "createdAt": "2026-10-18T15:10:00Z" },
+  { "id": "r5", "productHandle": "linen-overshirt", "name": "Nadia", "rating": 5, "comment": "Parfaite pour les soirées d'été à Tanger.", "createdAt": "2026-10-25T20:30:00Z" }
+]

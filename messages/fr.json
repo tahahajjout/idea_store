@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "title": "Idea",
+    "description": "Des vêtements de tous les jours, couleur café, argile et sable. Livrés partout au Maroc."
+  },
+  "header": {
+    "skip": "Aller au contenu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "home": "Idea, accueil",
+    "searchLabel": "Rechercher des produits",
+    "searchPlaceholder": "Sweats, t-shirts, pantalons…",
+    "noResults": "Aucun produit pour « {q} ».",
+    "seeAll": "Voir tous les résultats pour « {q} »",
+    "search": "Rechercher",
+    "closeSearch": "Fermer la recherche"
+  },
+  "nav": {
+    "label": "Principal",
+    "home": "Accueil",
+    "contact": "Contact",
+    "support": "Support",
+    "language": "Langue",
+    "cart": "Panier",
+    "shop": "Tout voir"
+  },
+  "demo": {
+    "badge": "Démo"
+  },
+  "home": {
+    "latest": "Nouveautés",
+    "previous": "Produit précédent",
+    "next": "Produit suivant",
+    "slideOf": "{current} sur {total}",
+    "others": "Le reste de la collection",
+    "view": "Voir le produit",
+    "seeAll": "Voir tous les produits"
+  },
+  "product": {
+    "inStock": "En stock",
+    "soldOut": "Épuisé",
+    "size": "Taille",
+    "color": "Couleur",
+    "oneSize": "Taille unique",
+    "addToCart": "Ajouter au panier",
+    "added": "Ajouté au panier. Cette démo n'a pas encore de paiement.",
+    "showImage": "Afficher l'image {n}",
+    "back": "Retour à la boutique",
+    "gallery": "Photos du produit",
+    "addedTitle": "Ajouté à votre panier",
+    "viewCart": "Voir le panier",
+    "keepShopping": "Continuer mes achats",
+    "adding": "Ajout…"
+  },
+  "reviews": {
+    "title": "Avis clients",
+    "average": "{avg} sur 5",
+    "count": "{count, plural, =0 {Aucun avis} one {# avis} other {# avis}}",
+    "empty": "Aucun avis pour l'instant. Vous l'avez acheté ? Dites aux autres comment il taille.",
+    "pending": "En attente de validation",
+    "formTitle": "Écrire un avis",
+    "rating": "Votre note",
+    "star": "{n, plural, one {# étoile} other {# étoiles}}",
+    "name": "Nom",
+    "comment": "Votre avis",
+    "commentHint": "Coupe, matière, tenue au lavage ?",
+    "submit": "Publier l'avis",
+    "posted": "Avis publié. Il reste en attente jusqu'à notre validation."
+  },
+  "contact": {
+    "title": "Nous écrire",
+    "intro": "Nous répondons sur WhatsApp le jour même, et publions les nouvelles pièces d'abord sur Instagram et TikTok.",
+    "instagram": "Instagram",
+    "tiktok": "TikTok",
+    "whatsapp": "WhatsApp",
+    "whatsappText": "Bonjour Idea, j'ai une question.",
+    "newTab": "s'ouvre dans un nouvel onglet"
+  },
+  "support": {
+    "title": "Support",
+    "intro": "Une question sur une commande, une taille ou un retour ? Écrivez-nous, nous répondons par e-mail.",
+    "name": "Nom",
+    "email": "E-mail",
+    "message": "Message",
+    "send": "Envoyer le message",
+    "sent": "Message vérifié. Cette démo n'envoie rien ; la vraie boutique vous répondra par e-mail.",
+    "sendAnother": "Écrire un autre message"
+  },
+  "search": {
+    "title": "Recherche",
+    "results": "{count, plural, =0 {Aucun résultat pour « {q} »} one {# résultat pour « {q} »} other {# résultats pour « {q} »}}",
+    "empty": "Tapez un nom de produit, par exemple sweat ou t-shirt.",
+    "tryAgain": "Essayez un mot plus court, ou parcourez la boutique."
+  },
+  "errors": {
+    "nameRequired": "Indiquez votre nom.",
+    "nameTooLong": "Votre nom doit faire moins de 60 caractères.",
+    "ratingRequired": "Choisissez une note de 1 à 5 étoiles.",
+    "commentTooShort": "Écrivez au moins 3 caractères.",
+    "commentTooLong": "Votre avis doit faire moins de 1000 caractères.",
+    "emailInvalid": "Indiquez un e-mail comme nom@exemple.com.",
+    "messageTooShort": "Écrivez au moins 3 caractères.",
+    "messageTooLong": "Votre message doit faire moins de 2000 caractères."
+  },
+  "footer": {
+    "copyright": "© {year} Idea"
+  },
+  "notFound": {
+    "title": "Cette page n'existe pas.",
+    "back": "Retour à la boutique"
+  },
+  "cart": {
+    "title": "Panier",
+    "open": "{count, plural, =0 {Panier, vide} one {Panier, # article} other {Panier, # articles}}",
+    "empty": "Votre panier est vide.",
+    "browse": "Voir la boutique",
+    "size": "Taille",
+    "color": "Couleur",
+    "qty": "Quantité",
+    "decrease": "Un de moins",
+    "increase": "Un de plus",
+    "remove": "Retirer",
+    "subtotal": "Sous-total",
+    "shipping": "La livraison est calculée au paiement.",
+    "checkout": "Passer au paiement",
+    "checkoutDemo": "Le paiement ne fait pas encore partie de cette démo.",
+    "items": "{count, plural, one {# article} other {# articles}}"
+  },
+  "shop": {
+    "title": "Tout voir",
+    "filters": "Filtres",
+    "closeFilters": "Fermer les filtres",
+    "type": "Type",
+    "price": "Prix",
+    "color": "Couleur",
+    "size": "Taille",
+    "clear": "Tout effacer",
+    "show": "{count, plural, =0 {Aucun produit} one {Voir # produit} other {Voir # produits}}",
+    "count": "{count, plural, =0 {Aucun produit} one {# produit} other {# produits}}",
+    "empty": "Aucun produit ne correspond à ces filtres.",
+    "remove": "Retirer le filtre : {label}"
+  },
+  "types": {
+    "tshirts": "T-shirts",
+    "shirts": "Chemises & polos",
+    "sweatshirts": "Sweats & hoodies",
+    "jackets": "Vestes",
+    "pants": "Pantalons",
+    "accessories": "Accessoires"
+  },
+  "prices": {
+    "under-200": "Moins de 200 MAD",
+    "200-400": "200 – 400 MAD",
+    "400-600": "400 – 600 MAD",
+    "600-plus": "600 MAD et plus"
+  },
+  "common": {
+    "loading": "Chargement…"
+  }
+}

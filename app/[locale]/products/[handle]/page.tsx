@@ -1,0 +1,43 @@
+import { getLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { getProduct } from "@/lib/catalog";
+import { getReviews } from "@/lib/reviews";
+import { formatPrice, pick } from "@/lib/format";
+import type { Locale } from "@/lib/types";
+import ProductDetail from "@/components/ProductDetail";
+import Reviews from "@/components/Reviews";
+
+type Props = PageProps<"/[locale]/products/[handle]">;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { handle } = await params;
+  const product = await getProduct(handle);
+  return product ? { title: pick(product.title, (await getLocale()) as Locale) } : {};
+}
+
+export default async function ProductPage({ params }: Props) {
+  const { handle } = await params;
+  const locale = (await getLocale()) as Locale;
+  const product = await getProduct(handle);
+  if (!product) notFound();
+
+  const images = product.images.map((img) => ({ src: img.src, alt: pick(img.alt, locale), color: img.color }));
+  const colors = product.colors.map((c) => ({ name: pick(c.name, locale), hex: c.hex }));
+
+  return (
+    <>
+      <ProductDetail
+        handle={product.handle}
+        title={pick(product.title, locale)}
+        price={formatPrice(product.price, locale)}
+        description={pick(product.description, locale)}
+        images={images}
+        colors={colors}
+        sizes={product.sizes}
+        available={product.available}
+      />
+      <Reviews handle={product.handle} seed={await getReviews(product.handle)} />
+    </>
+  );
+}

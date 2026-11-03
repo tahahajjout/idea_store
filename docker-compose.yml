@@ -1,0 +1,16 @@
+# docker compose up --build   →   http://localhost:3000
+services:
+  web:
+    build: .
+    image: idea-shop-demo
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    # Least privilege: read-only filesystem, no extra capabilities.
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
