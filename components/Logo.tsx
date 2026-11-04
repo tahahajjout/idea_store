@@ -1,9 +1,7 @@
-// Placeholder wordmark until the client sends public/logo.svg.
-// Swap for: <img src="/logo.svg" alt="" className="h-8 w-auto md:h-10" />
+import Image from "next/image";
+
+// Client monogram, recoloured to brown-900 on a transparent background so it reads on the
+// header's beige glass. Decorative: the link around it carries the name ("Idea, home").
 export default function Logo() {
-  return (
-    <span lang="en" className="block text-3xl leading-none font-medium tracking-[-0.06em] text-brown-900 md:text-[2.75rem]">
-      Idea
-    </span>
-  );
+  return <Image src="/logo.png" alt="" width={240} height={150} priority className="h-9 w-auto md:h-12" />;
 }

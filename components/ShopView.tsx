@@ -74,13 +74,15 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
 
   return (
     <>
-      <div className="mt-8 flex flex-wrap items-center gap-2 px-1">
+      {/* One fixed-height row (chips scroll sideways, never wrap), layered above the grid:
+          its height never changes, so cards gliding with Flip can't slide over it. */}
+      <div className="relative z-10 mt-8 flex h-11 items-center gap-2 px-1">
         <button
           type="button"
           onClick={openFilters}
           aria-expanded={sidebar}
           aria-controls="shop-filters-sidebar"
-          className="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition hover:bg-cream active:scale-95"
+          className="glass inline-flex h-11 shrink-0 items-center gap-2 rounded-full px-5 text-sm font-medium transition hover:bg-cream active:scale-95"
         >
           {t("shop.filters")}
           {active > 0 && (
@@ -88,14 +90,15 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
           )}
         </button>
 
-        {(["type", "price", "color", "size"] as const).flatMap((key) =>
+        <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto" data-lenis-prevent>
+          {(["type", "price", "color", "size"] as const).flatMap((key) =>
           filters[key].map((value) => (
             <button
               key={`${key}-${value}`}
               type="button"
               onClick={() => toggle(key, value)}
               aria-label={t("shop.remove", { label: labelOf(key, value) })}
-              className="glass animate-fade inline-flex h-9 items-center gap-1.5 rounded-full ps-3 pe-2 text-xs transition hover:bg-cream active:scale-95"
+              className="glass animate-fade inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full ps-3 pe-2 text-xs whitespace-nowrap transition hover:bg-cream active:scale-95"
             >
               {labelOf(key, value)}
               <span className="scale-75">
@@ -105,12 +108,13 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
           )),
         )}
         {active > 0 && (
-          <button type="button" onClick={() => update(emptyFilters())} className="h-9 px-2 text-sm text-fg underline decoration-1 underline-offset-4">
+          <button type="button" onClick={() => update(emptyFilters())} className="h-9 shrink-0 px-2 text-sm whitespace-nowrap text-fg underline decoration-1 underline-offset-4">
             {t("shop.clear")}
           </button>
         )}
+        </div>
 
-        <p className="ms-auto text-sm text-fg tabular-nums" aria-live="polite">
+        <p className="shrink-0 text-sm whitespace-nowrap text-fg tabular-nums" aria-live="polite">
           {t("shop.count", { count: visible.length })}
         </p>
       </div>
