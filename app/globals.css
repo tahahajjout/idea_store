@@ -7,7 +7,7 @@
   --color-brown-600: #8a6c5a;
   --color-brown-500: #997e73;
   --color-beige: #eadfd0;
-  --color-bone: #f7f2eb;
+  --color-bone: #e6d7c3; /* page bottom: warm sand (was #f7f2eb, too bright — see git tag colors-brown-to-bone) */
   --color-cream: #fff8f2;
   --color-ink: #2a1400;
 

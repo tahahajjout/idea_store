@@ -119,13 +119,14 @@ searchProducts(query: string): Promise<Product[]>
 ### Scroll background
 
 - (Updated 2026-11-03 by the user: Zara-like, simpler and smoother, mostly brown and beige,
-  a little glassy.) The page background starts `brown-900` and fades to `bone` (#F7F2EB, beige
-  leaning to white) over the first ~90% of a screen of scrolling. One GSAP ScrollTrigger
+  a little glassy.) The page background starts `brown-900` and fades to `bone` (#E6D7C3, warm sand)
+  over the first ~90% of a screen of scrolling. Not near-white: the user found #F7F2EB too
+  bright (restore it with git tag `colors-brown-to-bone`). One GSAP ScrollTrigger
   (`scrub`) fades a fixed brown layer's opacity; no per-frame React state.
 - Text on the page background uses the `fg` token: cream on brown, flipping to `brown-900`
   (class `is-light` on `<html>`) halfway through the fade. Text on images or panels uses
   `.glass` (cream tint + blur, ink text) or `.glass-dark` (brown tint, cream text).
-- Extra tokens: `beige` #EADFD0 (image grounds, surfaces), `bone` #F7F2EB (page bottom).
+- Extra tokens: `beige` #EADFD0 (image grounds, surfaces), `bone` #E6D7C3 (page bottom).
 
 ### Motion (on top of the global rules)
 
