@@ -14,7 +14,7 @@ export default function proxy(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
     // React renders style="" attributes (GSAP, swatches); CSS itself comes from 'self'.
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://cdn.shopify.com", // product photos from Shopify
     "font-src 'self'",
     "connect-src 'self'",
     "object-src 'none'",

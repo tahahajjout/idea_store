@@ -126,7 +126,9 @@
     "shipping": "La livraison est calculée au paiement.",
     "checkout": "Passer au paiement",
     "checkoutDemo": "Le paiement ne fait pas encore partie de cette démo.",
-    "items": "{count, plural, one {# article} other {# articles}}"
+    "items": "{count, plural, one {# article} other {# articles}}",
+    "redirecting": "Ouverture du paiement sécurisé…",
+    "checkoutError": "Impossible d'ouvrir le paiement. Vérifiez votre connexion et réessayez."
   },
   "shop": {
     "title": "Tout voir",

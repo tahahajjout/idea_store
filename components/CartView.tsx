@@ -53,7 +53,25 @@ export default function CartView({ products }: { products: Record<string, CartPr
     flipState.current = null;
     Flip.from(state, { targets: list.current.children, duration: 0.45, ease: "power3.inOut" });
   }, [lines]);
-  const [note, setNote] = useState(false);
+  const [checkout, setCheckout] = useState<"idle" | "loading" | "demo" | "error">("idle");
+
+  // The server turns this cart into a Shopify cart and answers with its checkout page.
+  const goToCheckout = async () => {
+    setCheckout("loading");
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ locale, lines }),
+      });
+      if (res.status === 501) return setCheckout("demo"); // no Shopify keys: demo mode
+      const data: { url?: string } = await res.json();
+      if (!res.ok || !data.url?.startsWith("https://")) throw new Error();
+      window.location.assign(data.url);
+    } catch {
+      setCheckout("error");
+    }
+  };
 
   // Lines whose product no longer exists are skipped.
   const rows = lines.flatMap((l) => (products[l.handle] ? [{ ...l, product: products[l.handle] }] : []));
@@ -125,12 +143,27 @@ export default function CartView({ products }: { products: Record<string, CartPr
           <span className="text-2xl font-medium tabular-nums">{formatPrice(subtotal, locale)}</span>
         </p>
         <p className="mt-2 text-sm text-brown-700">{t("shipping")}</p>
-        {/* Demo: no payment. Later this goes to the Shopify checkout URL of the cart. */}
-        <button type="button" onClick={() => setNote(true)} className={`${buttonClass} mt-6 w-full`}>
-          {t("checkout")}
+        <button
+          type="button"
+          onClick={goToCheckout}
+          disabled={checkout === "loading"}
+          className={`${buttonClass} mt-6 w-full disabled:cursor-wait disabled:opacity-80`}
+        >
+          {checkout === "loading" ? (
+            <span className="inline-flex items-center gap-3">
+              {t("redirecting")}
+              <span aria-hidden="true" className="dots inline-flex gap-1">
+                <span className="size-1.5 rounded-full bg-current" />
+                <span className="size-1.5 rounded-full bg-current" />
+                <span className="size-1.5 rounded-full bg-current" />
+              </span>
+            </span>
+          ) : (
+            t("checkout")
+          )}
         </button>
         <p role="status" className="mt-3 min-h-5 text-sm">
-          {note ? t("checkoutDemo") : ""}
+          {checkout === "demo" ? t("checkoutDemo") : checkout === "error" ? t("checkoutError") : ""}
         </p>
       </aside>
     </div>

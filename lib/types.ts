@@ -20,6 +20,8 @@ export type Product = {
   colors: { name: Localized; hex: string }[];
   available: boolean;
   createdAt: string; // ISO date
+  // Shopify only: one per colour × size, needed to create a Shopify cart at checkout.
+  variants?: { id: string; color: string; size: string; available: boolean }[];
 };
 
 export type Review = {

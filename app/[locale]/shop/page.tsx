@@ -35,7 +35,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/[locale]/sh
     type: productTypes.filter((type) => products.some((p) => p.type === type)),
     price: priceBuckets.filter((b) => products.some((p) => p.price >= b.min && p.price < b.max)).map((b) => b.id),
     color: [...colorNames].map(([hex, name]) => ({ hex, name })),
-    size: SIZE_ORDER.filter((s) => sizes.has(s)),
+    size: [...SIZE_ORDER.filter((s) => sizes.has(s)), ...[...sizes].filter((s) => !SIZE_ORDER.includes(s))],
   };
 
   // Shared links like /shop?size=M&type=pants open with those filters on.

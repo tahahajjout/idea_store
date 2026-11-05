@@ -30,6 +30,12 @@ export const cartLineSchema = z.object({
   qty: z.number().int().min(1).max(MAX_QTY),
 });
 
+// What the cart page sends to /api/checkout (untrusted).
+export const checkoutSchema = z.object({
+  locale: z.enum(["en", "fr", "ar"]),
+  lines: z.array(cartLineSchema).min(1).max(50),
+});
+
 export const searchQuerySchema = z.string().trim().max(100).catch("");
 
 export type ReviewInput = z.infer<typeof reviewSchema>;
