@@ -198,7 +198,8 @@ searchProducts(query: string): Promise<Product[]>
 ## 10. Open questions for the client (ask, don't guess)
 
 - Footer: the brief says "@2026 Idea". Is "Idea" the brand name, and should it be "© 2026 Idea"?
-- Instagram, TikTok and WhatsApp links/number.
+- ~~Instagram, TikTok links~~ (answered 2026-11-05: @ideas__daily, @idea.store21, email
+  idea.company.contact@gmail.com — in `lib/site.ts`). Still missing: WhatsApp number.
 - Real products: names, photos, prices, sizes, colors (placeholders until then).
 - How many products in the "latest" carousel (default 5)?
 - Logo file (SVG preferred) → `public/logo.svg`.
