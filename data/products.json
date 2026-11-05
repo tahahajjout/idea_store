@@ -16,40 +16,40 @@
     "price": 549,
     "images": [
       {
-        "src": "/products/heavy-hoodie-1-1.svg",
+        "src": "/products/photos/heavy-hoodie-1-1.webp",
         "alt": {
-          "en": "Heavy hoodie in Coffee, front",
-          "fr": "Sweat à capuche épais coloris Café, devant",
-          "ar": "هودي سميك باللون بني قهوة، من الأمام"
-        },
-        "color": "#582900"
-      },
-      {
-        "src": "/products/heavy-hoodie-1-2.svg",
-        "alt": {
-          "en": "Heavy hoodie in Coffee, on a light background",
-          "fr": "Sweat à capuche épais coloris Café, sur fond clair",
-          "ar": "هودي سميك باللون بني قهوة، على خلفية فاتحة"
-        },
-        "color": "#582900"
-      },
-      {
-        "src": "/products/heavy-hoodie-2-1.svg",
-        "alt": {
-          "en": "Heavy hoodie in Sand, front",
-          "fr": "Sweat à capuche épais coloris Sable, devant",
-          "ar": "هودي سميك باللون رملي، من الأمام"
+          "en": "Heavy hoodie — Sand",
+          "fr": "Sweat à capuche épais — Sable",
+          "ar": "هودي سميك — رملي"
         },
         "color": "#C9B29B"
       },
       {
-        "src": "/products/heavy-hoodie-2-2.svg",
+        "src": "/products/photos/heavy-hoodie-1-2.webp",
         "alt": {
-          "en": "Heavy hoodie in Sand, on a light background",
-          "fr": "Sweat à capuche épais coloris Sable, sur fond clair",
-          "ar": "هودي سميك باللون رملي، على خلفية فاتحة"
+          "en": "Heavy hoodie — Sand",
+          "fr": "Sweat à capuche épais — Sable",
+          "ar": "هودي سميك — رملي"
         },
         "color": "#C9B29B"
+      },
+      {
+        "src": "/products/photos/heavy-hoodie-2-1.webp",
+        "alt": {
+          "en": "Heavy hoodie — Grey marl",
+          "fr": "Sweat à capuche épais — Gris chiné",
+          "ar": "هودي سميك — رمادي مُبرقش"
+        },
+        "color": "#CFCDCA"
+      },
+      {
+        "src": "/products/photos/heavy-hoodie-2-2.webp",
+        "alt": {
+          "en": "Heavy hoodie — Grey marl",
+          "fr": "Sweat à capuche épais — Gris chiné",
+          "ar": "هودي سميك — رمادي مُبرقش"
+        },
+        "color": "#CFCDCA"
       }
     ],
     "sizes": [
@@ -61,19 +61,19 @@
     "colors": [
       {
         "name": {
-          "en": "Coffee",
-          "fr": "Café",
-          "ar": "بني قهوة"
-        },
-        "hex": "#582900"
-      },
-      {
-        "name": {
           "en": "Sand",
           "fr": "Sable",
           "ar": "رملي"
         },
         "hex": "#C9B29B"
+      },
+      {
+        "name": {
+          "en": "Grey marl",
+          "fr": "Gris chiné",
+          "ar": "رمادي مُبرقش"
+        },
+        "hex": "#CFCDCA"
       }
     ],
     "available": true,
@@ -89,47 +89,47 @@
       "ar": "قميص كتان علوي"
     },
     "description": {
-      "en": "Washed linen with two chest pockets. Light enough for evenings in June, warm enough for March.",
-      "fr": "Lin lavé avec deux poches poitrine. Assez léger pour les soirs de juin, assez chaud pour mars.",
-      "ar": "كتان مغسول بجيبين على الصدر. خفيف لأمسيات يونيو ودافئ بما يكفي لشهر مارس."
+      "en": "Washed linen, cut loose with a soft collar. Light enough for evenings in June, warm enough for March.",
+      "fr": "Lin lavé, coupe ample et col souple. Assez léger pour les soirs de juin, assez chaud pour mars.",
+      "ar": "كتان مغسول بقصّة واسعة وياقة ناعمة. خفيف لأمسيات يونيو ودافئ بما يكفي لشهر مارس."
     },
     "price": 499,
     "images": [
       {
-        "src": "/products/linen-overshirt-1-1.svg",
+        "src": "/products/photos/linen-overshirt-1-1.webp",
         "alt": {
-          "en": "Linen overshirt in Clay, front",
-          "fr": "Surchemise en lin coloris Argile, devant",
-          "ar": "قميص كتان علوي باللون طيني، من الأمام"
+          "en": "Linen overshirt — Olive",
+          "fr": "Surchemise en lin — Olive",
+          "ar": "قميص كتان علوي — زيتوني"
         },
-        "color": "#845A4A"
+        "color": "#6B6B4A"
       },
       {
-        "src": "/products/linen-overshirt-1-2.svg",
+        "src": "/products/photos/linen-overshirt-1-2.webp",
         "alt": {
-          "en": "Linen overshirt in Clay, on a light background",
-          "fr": "Surchemise en lin coloris Argile, sur fond clair",
-          "ar": "قميص كتان علوي باللون طيني، على خلفية فاتحة"
+          "en": "Linen overshirt — Olive",
+          "fr": "Surchemise en lin — Olive",
+          "ar": "قميص كتان علوي — زيتوني"
         },
-        "color": "#845A4A"
+        "color": "#6B6B4A"
       },
       {
-        "src": "/products/linen-overshirt-2-1.svg",
+        "src": "/products/photos/linen-overshirt-2-1.webp",
         "alt": {
-          "en": "Linen overshirt in Chalk, front",
-          "fr": "Surchemise en lin coloris Craie, devant",
-          "ar": "قميص كتان علوي باللون طباشيري، من الأمام"
+          "en": "Linen overshirt — Wine",
+          "fr": "Surchemise en lin — Bordeaux",
+          "ar": "قميص كتان علوي — خمري"
         },
-        "color": "#EFE6DC"
+        "color": "#7A1F1F"
       },
       {
-        "src": "/products/linen-overshirt-2-2.svg",
+        "src": "/products/photos/linen-overshirt-2-2.webp",
         "alt": {
-          "en": "Linen overshirt in Chalk, on a light background",
-          "fr": "Surchemise en lin coloris Craie, sur fond clair",
-          "ar": "قميص كتان علوي باللون طباشيري، على خلفية فاتحة"
+          "en": "Linen overshirt — Wine",
+          "fr": "Surchemise en lin — Bordeaux",
+          "ar": "قميص كتان علوي — خمري"
         },
-        "color": "#EFE6DC"
+        "color": "#7A1F1F"
       }
     ],
     "sizes": [
@@ -141,19 +141,19 @@
     "colors": [
       {
         "name": {
-          "en": "Clay",
-          "fr": "Argile",
-          "ar": "طيني"
+          "en": "Olive",
+          "fr": "Olive",
+          "ar": "زيتوني"
         },
-        "hex": "#845A4A"
+        "hex": "#6B6B4A"
       },
       {
         "name": {
-          "en": "Chalk",
-          "fr": "Craie",
-          "ar": "طباشيري"
+          "en": "Wine",
+          "fr": "Bordeaux",
+          "ar": "خمري"
         },
-        "hex": "#EFE6DC"
+        "hex": "#7A1F1F"
       }
     ],
     "available": true,
@@ -161,55 +161,46 @@
   },
   {
     "id": "p3",
-    "handle": "wide-cargo-pant",
+    "handle": "relaxed-jeans",
     "type": "pants",
     "title": {
-      "en": "Wide cargo pant",
-      "fr": "Pantalon cargo large",
-      "ar": "سروال كارغو واسع"
+      "en": "Relaxed jeans",
+      "fr": "Jean décontracté",
+      "ar": "جينز مريح"
     },
     "description": {
-      "en": "Cotton twill, wide straight leg, two side pockets with flaps. Drawcord at the hem.",
-      "fr": "Sergé de coton, jambe large et droite, deux poches latérales à rabat. Cordon de serrage à l'ourlet.",
-      "ar": "قطن تويل، ساق واسعة ومستقيمة، جيبان جانبيان بغطاء. رباط عند الحافة."
+      "en": "Rigid cotton denim, relaxed through the leg, straight at the hem. Softens with every wash.",
+      "fr": "Denim de coton brut, coupe décontractée, ourlet droit. S'assouplit à chaque lavage.",
+      "ar": "دنيم قطني متين، واسع عند الساق ومستقيم عند الحافة. يزداد نعومة مع كل غسلة."
     },
     "price": 459,
     "images": [
       {
-        "src": "/products/wide-cargo-pant-1-1.svg",
+        "src": "/products/photos/relaxed-jeans-1-1.webp",
         "alt": {
-          "en": "Wide cargo pant in Earth, front",
-          "fr": "Pantalon cargo large coloris Terre, devant",
-          "ar": "سروال كارغو واسع باللون ترابي، من الأمام"
+          "en": "Relaxed jeans — Light wash",
+          "fr": "Jean décontracté — Délavé clair",
+          "ar": "جينز مريح — غسيل فاتح"
         },
-        "color": "#8A6C5A"
+        "color": "#A9BCD0"
       },
       {
-        "src": "/products/wide-cargo-pant-1-2.svg",
+        "src": "/products/photos/relaxed-jeans-2-1.webp",
         "alt": {
-          "en": "Wide cargo pant in Earth, on a light background",
-          "fr": "Pantalon cargo large coloris Terre, sur fond clair",
-          "ar": "سروال كارغو واسع باللون ترابي، على خلفية فاتحة"
+          "en": "Relaxed jeans — Dark wash",
+          "fr": "Jean décontracté — Brut foncé",
+          "ar": "جينز مريح — غسيل داكن"
         },
-        "color": "#8A6C5A"
+        "color": "#2F3B52"
       },
       {
-        "src": "/products/wide-cargo-pant-2-1.svg",
+        "src": "/products/photos/relaxed-jeans-2-2.webp",
         "alt": {
-          "en": "Wide cargo pant in Coffee, front",
-          "fr": "Pantalon cargo large coloris Café, devant",
-          "ar": "سروال كارغو واسع باللون بني قهوة، من الأمام"
+          "en": "Relaxed jeans — Dark wash",
+          "fr": "Jean décontracté — Brut foncé",
+          "ar": "جينز مريح — غسيل داكن"
         },
-        "color": "#582900"
-      },
-      {
-        "src": "/products/wide-cargo-pant-2-2.svg",
-        "alt": {
-          "en": "Wide cargo pant in Coffee, on a light background",
-          "fr": "Pantalon cargo large coloris Café, sur fond clair",
-          "ar": "سروال كارغو واسع باللون بني قهوة، على خلفية فاتحة"
-        },
-        "color": "#582900"
+        "color": "#2F3B52"
       }
     ],
     "sizes": [
@@ -222,19 +213,19 @@
     "colors": [
       {
         "name": {
-          "en": "Earth",
-          "fr": "Terre",
-          "ar": "ترابي"
+          "en": "Light wash",
+          "fr": "Délavé clair",
+          "ar": "غسيل فاتح"
         },
-        "hex": "#8A6C5A"
+        "hex": "#A9BCD0"
       },
       {
         "name": {
-          "en": "Coffee",
-          "fr": "Café",
-          "ar": "بني قهوة"
+          "en": "Dark wash",
+          "fr": "Brut foncé",
+          "ar": "غسيل داكن"
         },
-        "hex": "#582900"
+        "hex": "#2F3B52"
       }
     ],
     "available": true,
@@ -257,58 +248,40 @@
     "price": 199,
     "images": [
       {
-        "src": "/products/essential-tee-1-1.svg",
+        "src": "/products/photos/essential-tee-1-1.webp",
         "alt": {
-          "en": "Essential tee in Chalk, front",
-          "fr": "T-shirt essentiel coloris Craie, devant",
-          "ar": "تيشيرت أساسي باللون طباشيري، من الأمام"
+          "en": "Essential tee — White",
+          "fr": "T-shirt essentiel — Blanc",
+          "ar": "تيشيرت أساسي — أبيض"
         },
-        "color": "#EFE6DC"
+        "color": "#F2EFE9"
       },
       {
-        "src": "/products/essential-tee-1-2.svg",
+        "src": "/products/photos/essential-tee-1-2.webp",
         "alt": {
-          "en": "Essential tee in Chalk, on a light background",
-          "fr": "T-shirt essentiel coloris Craie, sur fond clair",
-          "ar": "تيشيرت أساسي باللون طباشيري، على خلفية فاتحة"
+          "en": "Essential tee — White",
+          "fr": "T-shirt essentiel — Blanc",
+          "ar": "تيشيرت أساسي — أبيض"
         },
-        "color": "#EFE6DC"
+        "color": "#F2EFE9"
       },
       {
-        "src": "/products/essential-tee-2-1.svg",
+        "src": "/products/photos/essential-tee-2-1.webp",
         "alt": {
-          "en": "Essential tee in Coffee, front",
-          "fr": "T-shirt essentiel coloris Café, devant",
-          "ar": "تيشيرت أساسي باللون بني قهوة، من الأمام"
+          "en": "Essential tee — Black",
+          "fr": "T-shirt essentiel — Noir",
+          "ar": "تيشيرت أساسي — أسود"
         },
-        "color": "#582900"
+        "color": "#1C1C1C"
       },
       {
-        "src": "/products/essential-tee-2-2.svg",
+        "src": "/products/photos/essential-tee-2-2.webp",
         "alt": {
-          "en": "Essential tee in Coffee, on a light background",
-          "fr": "T-shirt essentiel coloris Café, sur fond clair",
-          "ar": "تيشيرت أساسي باللون بني قهوة، على خلفية فاتحة"
+          "en": "Essential tee — Black",
+          "fr": "T-shirt essentiel — Noir",
+          "ar": "تيشيرت أساسي — أسود"
         },
-        "color": "#582900"
-      },
-      {
-        "src": "/products/essential-tee-3-1.svg",
-        "alt": {
-          "en": "Essential tee in Clay, front",
-          "fr": "T-shirt essentiel coloris Argile, devant",
-          "ar": "تيشيرت أساسي باللون طيني، من الأمام"
-        },
-        "color": "#845A4A"
-      },
-      {
-        "src": "/products/essential-tee-3-2.svg",
-        "alt": {
-          "en": "Essential tee in Clay, on a light background",
-          "fr": "T-shirt essentiel coloris Argile, sur fond clair",
-          "ar": "تيشيرت أساسي باللون طيني، على خلفية فاتحة"
-        },
-        "color": "#845A4A"
+        "color": "#1C1C1C"
       }
     ],
     "sizes": [
@@ -321,27 +294,19 @@
     "colors": [
       {
         "name": {
-          "en": "Chalk",
-          "fr": "Craie",
-          "ar": "طباشيري"
+          "en": "White",
+          "fr": "Blanc",
+          "ar": "أبيض"
         },
-        "hex": "#EFE6DC"
+        "hex": "#F2EFE9"
       },
       {
         "name": {
-          "en": "Coffee",
-          "fr": "Café",
-          "ar": "بني قهوة"
+          "en": "Black",
+          "fr": "Noir",
+          "ar": "أسود"
         },
-        "hex": "#582900"
-      },
-      {
-        "name": {
-          "en": "Clay",
-          "fr": "Argile",
-          "ar": "طيني"
-        },
-        "hex": "#845A4A"
+        "hex": "#1C1C1C"
       }
     ],
     "available": true,
@@ -349,37 +314,46 @@
   },
   {
     "id": "p5",
-    "handle": "track-jacket",
+    "handle": "leather-jacket",
     "type": "jackets",
     "title": {
-      "en": "Track jacket",
-      "fr": "Veste de survêtement",
-      "ar": "جاكيت رياضي"
+      "en": "Leather jacket",
+      "fr": "Veste en cuir",
+      "ar": "جاكيت جلد"
     },
     "description": {
-      "en": "Recycled nylon shell, full zip, stand collar. Packs into its own pocket.",
-      "fr": "Nylon recyclé, zip intégral, col montant. Se range dans sa propre poche.",
-      "ar": "نايلون معاد تدويره، سحاب كامل وياقة مرتفعة. يُطوى داخل جيبه."
+      "en": "Soft lambskin, zip front, two side pockets. Breaks in and gets better with age.",
+      "fr": "Cuir d'agneau souple, fermeture zippée, deux poches. Se patine et s'embellit avec le temps.",
+      "ar": "جلد خروف ناعم، سحاب أمامي وجيبان جانبيان. يتشكّل مع الاستعمال ويزداد جمالاً مع الوقت."
     },
-    "price": 649,
+    "price": 1290,
     "images": [
       {
-        "src": "/products/track-jacket-1-1.svg",
+        "src": "/products/photos/leather-jacket-1-1.webp",
         "alt": {
-          "en": "Track jacket in Coffee, front",
-          "fr": "Veste de survêtement coloris Café, devant",
-          "ar": "جاكيت رياضي باللون بني قهوة، من الأمام"
+          "en": "Leather jacket — Brown",
+          "fr": "Veste en cuir — Marron",
+          "ar": "جاكيت جلد — بني"
         },
-        "color": "#582900"
+        "color": "#6B3A22"
       },
       {
-        "src": "/products/track-jacket-1-2.svg",
+        "src": "/products/photos/leather-jacket-2-1.webp",
         "alt": {
-          "en": "Track jacket in Coffee, on a light background",
-          "fr": "Veste de survêtement coloris Café, sur fond clair",
-          "ar": "جاكيت رياضي باللون بني قهوة، على خلفية فاتحة"
+          "en": "Leather jacket — Black",
+          "fr": "Veste en cuir — Noir",
+          "ar": "جاكيت جلد — أسود"
         },
-        "color": "#582900"
+        "color": "#1C1C1C"
+      },
+      {
+        "src": "/products/photos/leather-jacket-2-2.webp",
+        "alt": {
+          "en": "Leather jacket — Black",
+          "fr": "Veste en cuir — Noir",
+          "ar": "جاكيت جلد — أسود"
+        },
+        "color": "#1C1C1C"
       }
     ],
     "sizes": [
@@ -391,11 +365,19 @@
     "colors": [
       {
         "name": {
-          "en": "Coffee",
-          "fr": "Café",
-          "ar": "بني قهوة"
+          "en": "Brown",
+          "fr": "Marron",
+          "ar": "بني"
         },
-        "hex": "#582900"
+        "hex": "#6B3A22"
+      },
+      {
+        "name": {
+          "en": "Black",
+          "fr": "Noir",
+          "ar": "أسود"
+        },
+        "hex": "#1C1C1C"
       }
     ],
     "available": false,
@@ -406,52 +388,43 @@
     "handle": "fleece-crewneck",
     "type": "sweatshirts",
     "title": {
-      "en": "Fleece crewneck",
-      "fr": "Sweat col rond polaire",
-      "ar": "سويت شيرت صوفي"
+      "en": "Soft crewneck",
+      "fr": "Pull col rond doux",
+      "ar": "كنزة ناعمة"
     },
     "description": {
-      "en": "Soft inside, clean outside. Raglan sleeves and a ribbed hem that keeps its shape.",
-      "fr": "Doux à l'intérieur, net à l'extérieur. Manches raglan et bas côtelé qui garde sa forme.",
-      "ar": "ناعم من الداخل وأنيق من الخارج. أكمام رغلان وحافة مضلعة تحافظ على شكلها."
+      "en": "Brushed knit, soft inside and clean outside, with a ribbed hem that keeps its shape.",
+      "fr": "Maille brossée, douce à l'intérieur et nette à l'extérieur, bas côtelé qui garde sa forme.",
+      "ar": "حياكة مصقولة، ناعمة من الداخل وأنيقة من الخارج، بحافة مضلعة تحافظ على شكلها."
     },
     "price": 429,
     "images": [
       {
-        "src": "/products/fleece-crewneck-1-1.svg",
+        "src": "/products/photos/fleece-crewneck-1-1.webp",
         "alt": {
-          "en": "Fleece crewneck in Sand, front",
-          "fr": "Sweat col rond polaire coloris Sable, devant",
-          "ar": "سويت شيرت صوفي باللون رملي، من الأمام"
+          "en": "Soft crewneck — Cream",
+          "fr": "Pull col rond doux — Crème",
+          "ar": "كنزة ناعمة — كريمي"
         },
-        "color": "#C9B29B"
+        "color": "#EDE6D9"
       },
       {
-        "src": "/products/fleece-crewneck-1-2.svg",
+        "src": "/products/photos/fleece-crewneck-1-2.webp",
         "alt": {
-          "en": "Fleece crewneck in Sand, on a light background",
-          "fr": "Sweat col rond polaire coloris Sable, sur fond clair",
-          "ar": "سويت شيرت صوفي باللون رملي، على خلفية فاتحة"
+          "en": "Soft crewneck — Cream",
+          "fr": "Pull col rond doux — Crème",
+          "ar": "كنزة ناعمة — كريمي"
         },
-        "color": "#C9B29B"
+        "color": "#EDE6D9"
       },
       {
-        "src": "/products/fleece-crewneck-2-1.svg",
+        "src": "/products/photos/fleece-crewneck-2-1.webp",
         "alt": {
-          "en": "Fleece crewneck in Earth, front",
-          "fr": "Sweat col rond polaire coloris Terre, devant",
-          "ar": "سويت شيرت صوفي باللون ترابي، من الأمام"
+          "en": "Soft crewneck — Pale grey",
+          "fr": "Pull col rond doux — Gris clair",
+          "ar": "كنزة ناعمة — رمادي فاتح"
         },
-        "color": "#8A6C5A"
-      },
-      {
-        "src": "/products/fleece-crewneck-2-2.svg",
-        "alt": {
-          "en": "Fleece crewneck in Earth, on a light background",
-          "fr": "Sweat col rond polaire coloris Terre, sur fond clair",
-          "ar": "سويت شيرت صوفي باللون ترابي، على خلفية فاتحة"
-        },
-        "color": "#8A6C5A"
+        "color": "#BDBAB5"
       }
     ],
     "sizes": [
@@ -463,19 +436,19 @@
     "colors": [
       {
         "name": {
-          "en": "Sand",
-          "fr": "Sable",
-          "ar": "رملي"
+          "en": "Cream",
+          "fr": "Crème",
+          "ar": "كريمي"
         },
-        "hex": "#C9B29B"
+        "hex": "#EDE6D9"
       },
       {
         "name": {
-          "en": "Earth",
-          "fr": "Terre",
-          "ar": "ترابي"
+          "en": "Pale grey",
+          "fr": "Gris clair",
+          "ar": "رمادي فاتح"
         },
-        "hex": "#8A6C5A"
+        "hex": "#BDBAB5"
       }
     ],
     "available": true,
@@ -491,47 +464,20 @@
       "ar": "قبعة مغسولة"
     },
     "description": {
-      "en": "Six-panel cotton cap, garment-washed for a soft, worn-in feel. Brass buckle.",
-      "fr": "Casquette six panneaux en coton, lavée pour un toucher doux. Boucle en laiton.",
-      "ar": "قبعة قطنية من ستة أجزاء، مغسولة لملمس ناعم. إبزيم نحاسي."
+      "en": "Six-panel cotton cap, garment-washed for a soft, worn-in feel.",
+      "fr": "Casquette six panneaux en coton, lavée pour un toucher doux et patiné.",
+      "ar": "قبعة قطنية من ستة أجزاء، مغسولة لملمس ناعم ومريح."
     },
     "price": 149,
     "images": [
       {
-        "src": "/products/washed-cap-1-1.svg",
+        "src": "/products/photos/washed-cap-1-1.webp",
         "alt": {
-          "en": "Washed cap in Clay, front",
-          "fr": "Casquette délavée coloris Argile, devant",
-          "ar": "قبعة مغسولة باللون طيني، من الأمام"
+          "en": "Washed cap — Mustard",
+          "fr": "Casquette délavée — Moutarde",
+          "ar": "قبعة مغسولة — خردلي"
         },
-        "color": "#845A4A"
-      },
-      {
-        "src": "/products/washed-cap-1-2.svg",
-        "alt": {
-          "en": "Washed cap in Clay, on a light background",
-          "fr": "Casquette délavée coloris Argile, sur fond clair",
-          "ar": "قبعة مغسولة باللون طيني، على خلفية فاتحة"
-        },
-        "color": "#845A4A"
-      },
-      {
-        "src": "/products/washed-cap-2-1.svg",
-        "alt": {
-          "en": "Washed cap in Chalk, front",
-          "fr": "Casquette délavée coloris Craie, devant",
-          "ar": "قبعة مغسولة باللون طباشيري، من الأمام"
-        },
-        "color": "#EFE6DC"
-      },
-      {
-        "src": "/products/washed-cap-2-2.svg",
-        "alt": {
-          "en": "Washed cap in Chalk, on a light background",
-          "fr": "Casquette délavée coloris Craie, sur fond clair",
-          "ar": "قبعة مغسولة باللون طباشيري، على خلفية فاتحة"
-        },
-        "color": "#EFE6DC"
+        "color": "#C9A23B"
       }
     ],
     "sizes": [
@@ -540,19 +486,11 @@
     "colors": [
       {
         "name": {
-          "en": "Clay",
-          "fr": "Argile",
-          "ar": "طيني"
+          "en": "Mustard",
+          "fr": "Moutarde",
+          "ar": "خردلي"
         },
-        "hex": "#845A4A"
-      },
-      {
-        "name": {
-          "en": "Chalk",
-          "fr": "Craie",
-          "ar": "طباشيري"
-        },
-        "hex": "#EFE6DC"
+        "hex": "#C9A23B"
       }
     ],
     "available": true,
@@ -560,37 +498,46 @@
   },
   {
     "id": "p8",
-    "handle": "canvas-tote",
+    "handle": "leather-duffle",
     "type": "accessories",
     "title": {
-      "en": "Canvas tote",
-      "fr": "Tote bag en toile",
-      "ar": "حقيبة قماشية"
+      "en": "Leather duffle",
+      "fr": "Sac de voyage en cuir",
+      "ar": "حقيبة سفر جلدية"
     },
     "description": {
-      "en": "Heavy canvas, inner pocket, long handles that sit on the shoulder. Fits a laptop.",
-      "fr": "Toile épaisse, poche intérieure, longues anses portées épaule. Contient un ordinateur portable.",
-      "ar": "قماش سميك، جيب داخلي ومقابض طويلة على الكتف. تتسع لحاسوب محمول."
+      "en": "Full-grain leather weekender with two handles. Fits two days of clothes and a laptop.",
+      "fr": "Sac week-end en cuir pleine fleur, deux anses. Deux jours de vêtements et un ordinateur.",
+      "ar": "حقيبة نهاية أسبوع من الجلد الطبيعي بمقبضين. تتسع لملابس يومين وحاسوب محمول."
     },
-    "price": 129,
+    "price": 890,
     "images": [
       {
-        "src": "/products/canvas-tote-1-1.svg",
+        "src": "/products/photos/leather-duffle-1-1.webp",
         "alt": {
-          "en": "Canvas tote in Sand, front",
-          "fr": "Tote bag en toile coloris Sable, devant",
-          "ar": "حقيبة قماشية باللون رملي، من الأمام"
+          "en": "Leather duffle — Cognac",
+          "fr": "Sac de voyage en cuir — Cognac",
+          "ar": "حقيبة سفر جلدية — كونياك"
         },
-        "color": "#C9B29B"
+        "color": "#A0602F"
       },
       {
-        "src": "/products/canvas-tote-1-2.svg",
+        "src": "/products/photos/leather-duffle-1-2.webp",
         "alt": {
-          "en": "Canvas tote in Sand, on a light background",
-          "fr": "Tote bag en toile coloris Sable, sur fond clair",
-          "ar": "حقيبة قماشية باللون رملي، على خلفية فاتحة"
+          "en": "Leather duffle — Cognac",
+          "fr": "Sac de voyage en cuir — Cognac",
+          "ar": "حقيبة سفر جلدية — كونياك"
         },
-        "color": "#C9B29B"
+        "color": "#A0602F"
+      },
+      {
+        "src": "/products/photos/leather-duffle-2-1.webp",
+        "alt": {
+          "en": "Leather duffle — Black",
+          "fr": "Sac de voyage en cuir — Noir",
+          "ar": "حقيبة سفر جلدية — أسود"
+        },
+        "color": "#1C1C1C"
       }
     ],
     "sizes": [
@@ -599,11 +546,19 @@
     "colors": [
       {
         "name": {
-          "en": "Sand",
-          "fr": "Sable",
-          "ar": "رملي"
+          "en": "Cognac",
+          "fr": "Cognac",
+          "ar": "كونياك"
         },
-        "hex": "#C9B29B"
+        "hex": "#A0602F"
+      },
+      {
+        "name": {
+          "en": "Black",
+          "fr": "Noir",
+          "ar": "أسود"
+        },
+        "hex": "#1C1C1C"
       }
     ],
     "available": true,
@@ -611,55 +566,46 @@
   },
   {
     "id": "p9",
-    "handle": "knit-polo",
-    "type": "shirts",
+    "handle": "knit-sweater",
+    "type": "sweatshirts",
     "title": {
-      "en": "Knit polo",
-      "fr": "Polo en maille",
-      "ar": "بولو محبوك"
+      "en": "Knit sweater",
+      "fr": "Pull en maille",
+      "ar": "كنزة محبوكة"
     },
     "description": {
-      "en": "Fine cotton knit, open collar, short sleeves. Dresses up a pair of cargo pants.",
-      "fr": "Maille fine en coton, col ouvert, manches courtes. Habille un pantalon cargo.",
-      "ar": "حياكة قطنية ناعمة، ياقة مفتوحة وأكمام قصيرة. يضفي أناقة على سروال الكارغو."
+      "en": "Chunky wool-blend knit with a relaxed neck. Warm without the weight.",
+      "fr": "Grosse maille en laine mélangée, col décontracté. Chaud sans être lourd.",
+      "ar": "حياكة سميكة من مزيج الصوف بياقة مريحة. دافئة دون ثقل."
     },
-    "price": 359,
+    "price": 459,
     "images": [
       {
-        "src": "/products/knit-polo-1-1.svg",
+        "src": "/products/photos/knit-sweater-1-1.webp",
         "alt": {
-          "en": "Knit polo in Earth, front",
-          "fr": "Polo en maille coloris Terre, devant",
-          "ar": "بولو محبوك باللون ترابي، من الأمام"
+          "en": "Knit sweater — Heather grey",
+          "fr": "Pull en maille — Gris moyen",
+          "ar": "كنزة محبوكة — رمادي متوسط"
         },
-        "color": "#8A6C5A"
+        "color": "#9A9A94"
       },
       {
-        "src": "/products/knit-polo-1-2.svg",
+        "src": "/products/photos/knit-sweater-1-2.webp",
         "alt": {
-          "en": "Knit polo in Earth, on a light background",
-          "fr": "Polo en maille coloris Terre, sur fond clair",
-          "ar": "بولو محبوك باللون ترابي، على خلفية فاتحة"
+          "en": "Knit sweater — Heather grey",
+          "fr": "Pull en maille — Gris moyen",
+          "ar": "كنزة محبوكة — رمادي متوسط"
         },
-        "color": "#8A6C5A"
+        "color": "#9A9A94"
       },
       {
-        "src": "/products/knit-polo-2-1.svg",
+        "src": "/products/photos/knit-sweater-2-1.webp",
         "alt": {
-          "en": "Knit polo in Chalk, front",
-          "fr": "Polo en maille coloris Craie, devant",
-          "ar": "بولو محبوك باللون طباشيري، من الأمام"
+          "en": "Knit sweater — Black stripe",
+          "fr": "Pull en maille — Rayé noir",
+          "ar": "كنزة محبوكة — مخطط أسود"
         },
-        "color": "#EFE6DC"
-      },
-      {
-        "src": "/products/knit-polo-2-2.svg",
-        "alt": {
-          "en": "Knit polo in Chalk, on a light background",
-          "fr": "Polo en maille coloris Craie, sur fond clair",
-          "ar": "بولو محبوك باللون طباشيري، على خلفية فاتحة"
-        },
-        "color": "#EFE6DC"
+        "color": "#2B2F33"
       }
     ],
     "sizes": [
@@ -671,19 +617,19 @@
     "colors": [
       {
         "name": {
-          "en": "Earth",
-          "fr": "Terre",
-          "ar": "ترابي"
+          "en": "Heather grey",
+          "fr": "Gris moyen",
+          "ar": "رمادي متوسط"
         },
-        "hex": "#8A6C5A"
+        "hex": "#9A9A94"
       },
       {
         "name": {
-          "en": "Chalk",
-          "fr": "Craie",
-          "ar": "طباشيري"
+          "en": "Black stripe",
+          "fr": "Rayé noir",
+          "ar": "مخطط أسود"
         },
-        "hex": "#EFE6DC"
+        "hex": "#2B2F33"
       }
     ],
     "available": true,

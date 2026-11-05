@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return product ? { title: pick(product.title, (await getLocale()) as Locale) } : {};
 }
 
-export default async function ProductPage({ params }: Props) {
+export default async function ProductPage({ params, searchParams }: Props) {
   const { handle } = await params;
   const locale = (await getLocale()) as Locale;
   const product = await getProduct(handle);
@@ -24,6 +24,8 @@ export default async function ProductPage({ params }: Props) {
 
   const images = product.images.map((img) => ({ src: img.src, alt: pick(img.alt, locale), color: img.color }));
   const colors = product.colors.map((c) => ({ name: pick(c.name, locale), hex: c.hex }));
+  const asked = (await searchParams).color;
+  const initialColor = colors.find((c) => c.hex === asked)?.hex;
 
   return (
     <>
@@ -34,6 +36,7 @@ export default async function ProductPage({ params }: Props) {
         description={pick(product.description, locale)}
         images={images}
         colors={colors}
+        initialColor={initialColor}
         sizes={product.sizes}
         available={product.available}
       />

@@ -37,7 +37,8 @@ export default function HeroSlider({ products }: { products: CardProduct[] }) {
     if (paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => {
       const el = track.current;
-      const onScreen = el && el.getBoundingClientRect().bottom > 0;
+      // Skip when hidden (desktop shows the roulette instead) or scrolled away.
+      const onScreen = el && el.offsetParent !== null && el.getBoundingClientRect().bottom > 0;
       if (onScreen && !document.hidden) goTo(index + 1);
     }, AUTOPLAY_MS);
     return () => clearInterval(id);
@@ -64,9 +65,6 @@ export default function HeroSlider({ products }: { products: CardProduct[] }) {
       onKeyDown={onKeyDown}
       className="relative h-[100svh] min-h-[32rem]"
     >
-      <h1 id="hero-title" className="sr-only">
-        {t("latest")}
-      </h1>
 
       <ul ref={track} onScroll={onScroll} className="no-scrollbar flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
         {products.map((p, i) => (

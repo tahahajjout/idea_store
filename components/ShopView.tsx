@@ -14,7 +14,14 @@ import { CloseIcon } from "./icons";
 
 gsap.registerPlugin(Flip);
 
-export type ShopItem = { card: CardProduct; price: number; colors: string[]; sizes: string[]; type: string };
+export type ShopItem = {
+  card: CardProduct;
+  variants: Record<string, CardProduct>; // the same card in each colour, keyed by colour code
+  price: number;
+  colors: string[];
+  sizes: string[];
+  type: string;
+};
 export type ShopOptions = { type: string[]; price: string[]; color: { hex: string; name: string }[]; size: string[] };
 
 const DESKTOP = "(min-width: 48rem)";
@@ -139,7 +146,7 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
 
         <div className="min-w-0 flex-1">
           {visible.length > 0 ? (
-            <ProductGrid products={visible.map((i) => i.card)} flip />
+            <ProductGrid products={visible.map((i) => cardFor(i, filters.color))} flip />
           ) : (
             <p className="glass animate-fade rounded-3xl p-6 text-base">{t("shop.empty")}</p>
           )}
@@ -157,4 +164,10 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
       />
     </>
   );
+}
+
+// When filtering by colour, show each product in the first chosen colour it comes in.
+function cardFor(item: ShopItem, colors: string[]) {
+  const hex = colors.find((c) => item.variants[c]);
+  return hex ? item.variants[hex] : item.card;
 }

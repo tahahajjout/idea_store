@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { setQty } from "@/lib/cart";
@@ -9,15 +11,48 @@ import { formatPrice } from "@/lib/format";
 import { MAX_QTY } from "@/lib/validation";
 import type { Locale } from "@/lib/types";
 import { useCart } from "./useCart";
-import { buttonClass } from "./Button";
+import { buttonClass, pageButtonClass } from "./Button";
 
-export type CartProduct = { title: string; price: number; image: string; available: boolean };
+gsap.registerPlugin(Flip);
+
+export type CartProduct = {
+  title: string;
+  price: number;
+  image: string;
+  available: boolean;
+  colors: Record<string, { name: string; image: string }>; // keyed by colour code
+};
 
 export default function CartView({ products }: { products: Record<string, CartProduct> }) {
   const t = useTranslations("cart");
   const tp = useTranslations("product");
   const locale = useLocale() as Locale;
   const { lines } = useCart();
+  const list = useRef<HTMLUListElement>(null);
+  const flipState = useRef<Flip.FlipState | null>(null);
+
+  // Removing a line: it slides out and fades, then the lines below glide up into the gap (Flip).
+  const remove = (key: { handle: string; size: string; color: string }, item: HTMLElement) => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setQty(key, 0);
+    const dir = document.documentElement.dir === "rtl" ? -1 : 1;
+    gsap.to(item, {
+      x: 80 * dir,
+      opacity: 0,
+      scale: 0.96,
+      duration: 0.35,
+      ease: "power2.in",
+      onComplete: () => {
+        flipState.current = list.current ? Flip.getState(list.current.children) : null;
+        setQty(key, 0);
+      },
+    });
+  };
+  useLayoutEffect(() => {
+    const state = flipState.current;
+    if (!state || !list.current) return;
+    flipState.current = null;
+    Flip.from(state, { targets: list.current.children, duration: 0.45, ease: "power3.inOut" });
+  }, [lines]);
   const [note, setNote] = useState(false);
 
   // Lines whose product no longer exists are skipped.
@@ -29,7 +64,7 @@ export default function CartView({ products }: { products: Record<string, CartPr
     return (
       <div className="animate-rise mt-8">
         <p className="text-lg text-fg">{t("empty")}</p>
-        <Link href="/" className={`${buttonClass} mt-6`}>
+        <Link href="/" className={`${pageButtonClass} mt-6`}>
           {t("browse")}
         </Link>
       </div>
@@ -38,13 +73,13 @@ export default function CartView({ products }: { products: Record<string, CartPr
 
   return (
     <div className="mt-10 grid gap-8 md:grid-cols-12">
-      <ul className="space-y-3 md:col-span-7">
+      <ul ref={list} className="space-y-3 md:col-span-7">
         {rows.map((r) => {
           const key = { handle: r.handle, size: r.size, color: r.color };
           return (
             <li key={`${r.handle}-${r.size}-${r.color}`} className="glass animate-rise flex gap-4 rounded-3xl p-3 md:p-4">
               <Link href={`/products/${r.handle}`} className="shrink-0">
-                <Image src={r.product.image} alt="" width={240} height={320} className="aspect-[3/4] w-24 rounded-2xl object-cover md:w-28" />
+                <Image src={r.product.colors[r.color]?.image ?? r.product.image} alt="" width={240} height={320} className="aspect-[3/4] w-24 rounded-2xl object-cover md:w-28" />
               </Link>
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-start justify-between gap-3">
@@ -55,11 +90,16 @@ export default function CartView({ products }: { products: Record<string, CartPr
                 </div>
                 <p className="mt-1 text-sm text-brown-700">
                   {t("size")}: {r.size === "One size" ? tp("oneSize") : r.size}
-                  {r.color && ` · ${t("color")}: ${r.color}`}
+                  {r.color && ` · ${t("color")}: ${r.product.colors[r.color]?.name ?? r.color}`}
                 </p>
                 <div className="mt-auto flex items-center justify-between gap-3 pt-3">
                   <div role="group" aria-label={`${t("qty")}, ${r.product.title}`} className="flex items-center rounded-full ring-1 ring-ink/20">
-                    <QtyButton label={t("decrease")} onClick={() => setQty(key, r.qty - 1)}>−</QtyButton>
+                    <QtyButton
+                      label={t("decrease")}
+                      onClick={(e) => (r.qty > 1 ? setQty(key, r.qty - 1) : remove(key, e.currentTarget.closest("li")!))}
+                    >
+                      −
+                    </QtyButton>
                     <span className="min-w-8 text-center text-sm tabular-nums" aria-live="polite">
                       {r.qty}
                     </span>
@@ -67,7 +107,7 @@ export default function CartView({ products }: { products: Record<string, CartPr
                       +
                     </QtyButton>
                   </div>
-                  <button type="button" onClick={() => setQty(key, 0)} className="text-sm underline decoration-1 underline-offset-4 hover:text-brown-700">
+                  <button type="button" onClick={(e) => remove(key, e.currentTarget.closest("li")!)} className="text-sm underline decoration-1 underline-offset-4 hover:text-brown-700">
                     {t("remove")}
                   </button>
                 </div>
@@ -97,7 +137,7 @@ export default function CartView({ products }: { products: Record<string, CartPr
   );
 }
 
-function QtyButton({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
+function QtyButton({ label, onClick, disabled, children }: { label: string; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void; disabled?: boolean; children: React.ReactNode }) {
   return (
     <button
       type="button"

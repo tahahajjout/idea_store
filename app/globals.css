@@ -19,17 +19,20 @@
    ScrollBackground flips the class halfway through the fade. */
 @theme inline {
   --color-fg: var(--fg);
+  --color-fg-inverse: var(--fg-inverse); /* for filled buttons on the page background */
 }
 
 @layer base {
   html {
     --fg: var(--color-cream);
+    --fg-inverse: var(--color-brown-900);
     background: var(--color-bone);
     color: var(--fg);
     -webkit-text-size-adjust: 100%;
   }
   html.is-light {
     --fg: var(--color-brown-900);
+    --fg-inverse: var(--color-cream);
   }
   html:lang(ar) {
     --font-sans: var(--font-arabic), var(--font-latin), system-ui, sans-serif;
@@ -218,6 +221,16 @@ html[dir="rtl"] .panel-end {
 .check-path {
   stroke-dasharray: 1;
   animation: draw 500ms 200ms ease-out both;
+}
+
+/* Roulette: a thin line fills until the wheel's next turn. */
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+.roulette-progress {
+  animation: progress linear both;
 }
 
 /* Plain fade (chips, empty states): no travel, so nothing slides over its neighbours. */

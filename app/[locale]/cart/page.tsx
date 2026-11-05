@@ -17,7 +17,19 @@ export default async function CartPage() {
   const products: Record<string, CartProduct> = Object.fromEntries(
     (await getProducts()).map((p) => [
       p.handle,
-      { title: pick(p.title, locale), price: p.price, image: p.images[0].src, available: p.available },
+      {
+        title: pick(p.title, locale),
+        price: p.price,
+        image: p.images[0].src,
+        available: p.available,
+        // Per colour code: its name in this language and its first photo.
+        colors: Object.fromEntries(
+          p.colors.map((c) => [
+            c.hex,
+            { name: pick(c.name, locale), image: (p.images.find((img) => img.color === c.hex) ?? p.images[0]).src },
+          ]),
+        ),
+      },
     ]),
   );
 

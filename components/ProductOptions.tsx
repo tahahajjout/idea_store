@@ -37,7 +37,8 @@ export default function ProductOptions({
     if (status === "adding") return;
     setStatus("adding");
     await flyToCart();
-    addToCart({ handle, size, color });
+    // Save the colour code, not its translated name: the same in every language.
+    addToCart({ handle, size, color: colors.find((c) => c.name === color)?.hex ?? "" });
     setStatus("added");
     requestAnimationFrame(() => success.current?.focus());
   };

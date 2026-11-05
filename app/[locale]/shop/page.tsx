@@ -21,6 +21,7 @@ export default async function ShopPage({ searchParams }: PageProps<"/[locale]/sh
 
   const items: ShopItem[] = products.map((p) => ({
     card: toCard(p, locale),
+    variants: Object.fromEntries(p.colors.map((c) => [c.hex, toCard(p, locale, c.hex)])),
     price: p.price,
     colors: p.colors.map((c) => c.hex),
     sizes: p.sizes,

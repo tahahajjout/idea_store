@@ -10,13 +10,17 @@ export type CardProduct = {
   image: { src: string; alt: string };
   hoverImage?: string;
   available: boolean;
+  color?: string; // colour code of the variant shown; the link opens the product in that colour
 };
 
 // Image first, small text under it. On hover the second photo fades in (opacity only).
 export default function ProductCard({ product, priority }: { product: CardProduct; priority?: boolean }) {
   const t = useTranslations("product");
   return (
-    <Link href={`/products/${product.handle}`} className="group block">
+    <Link
+      href={{ pathname: `/products/${product.handle}`, query: product.color ? { color: product.color } : {} }}
+      className="group block"
+    >
       <div className="relative overflow-hidden">
         {/* Loading: a soft pulse until the photo paints over it. */}
         <span aria-hidden="true" className="skeleton absolute inset-0" />

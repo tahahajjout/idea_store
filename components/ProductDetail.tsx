@@ -14,13 +14,14 @@ type Props = {
   description: string;
   images: Img[];
   colors: Color[];
+  initialColor?: string; // colour code to start on (from ?color= in the URL)
   sizes: string[];
   available: boolean;
 };
 
 // Holds the chosen colour so the gallery shows that colour's photos.
-export default function ProductDetail({ handle, title, price, description, images, colors, sizes, available }: Props) {
-  const [color, setColor] = useState(colors[0]);
+export default function ProductDetail({ handle, title, price, description, images, colors, initialColor, sizes, available }: Props) {
+  const [color, setColor] = useState(colors.find((c) => c.hex === initialColor) ?? colors[0]);
   const shown = images.filter((img) => img.color === color?.hex);
 
   return (
