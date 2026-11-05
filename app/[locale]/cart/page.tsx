@@ -20,6 +20,7 @@ export default async function CartPage() {
       {
         title: pick(p.title, locale),
         price: p.price,
+        variantPrices: Object.fromEntries((p.variants ?? []).map((v) => [`${v.color}|${v.size}`, v.price])),
         image: p.images[0].src,
         available: p.available,
         // Per colour code: its name in this language and its first photo.

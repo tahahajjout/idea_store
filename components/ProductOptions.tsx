@@ -15,6 +15,8 @@ type Status = "idle" | "adding" | "added";
 export default function ProductOptions({
   handle,
   sizes,
+  size,
+  onSizeChange,
   colors,
   color,
   onColorChange,
@@ -22,13 +24,14 @@ export default function ProductOptions({
 }: {
   handle: string;
   sizes: string[];
+  size: string;
+  onSizeChange: (size: string) => void;
   colors: Color[];
   color: string;
   onColorChange: (name: string) => void;
   available: boolean;
 }) {
   const t = useTranslations("product");
-  const [size, setSize] = useState(sizes[0]);
   const [status, setStatus] = useState<Status>("idle");
   const success = useRef<HTMLDivElement>(null);
 
@@ -75,7 +78,7 @@ export default function ProductOptions({
               key={s}
               className="grid h-11 cursor-pointer place-items-center rounded-lg px-3 text-sm ring-1 ring-ink/20 transition hover:ring-ink/60 active:scale-95 has-checked:bg-brown-900 has-checked:text-cream has-checked:ring-brown-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
             >
-              <input type="radio" name="size" value={s} checked={size === s} onChange={() => setSize(s)} className="sr-only" />
+              <input type="radio" name="size" value={s} checked={size === s} onChange={() => onSizeChange(s)} className="sr-only" />
               {s === "One size" ? t("oneSize") : s}
             </label>
           ))}

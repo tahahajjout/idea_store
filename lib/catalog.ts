@@ -54,7 +54,7 @@ type ShopifyProduct = {
   priceRange: { minVariantPrice: { amount: string } };
   options: { name: string; optionValues: { name: string; swatch: { color: string | null } | null }[] }[];
   images: { nodes: { url: string; altText: string | null }[] };
-  variants: { nodes: { id: string; availableForSale: boolean; selectedOptions: { name: string; value: string }[] }[] };
+  variants: { nodes: { id: string; availableForSale: boolean; price: { amount: string }; selectedOptions: { name: string; value: string }[] }[] };
 };
 
 const PRODUCTS_QUERY = `
@@ -65,7 +65,7 @@ const PRODUCTS_QUERY = `
         priceRange { minVariantPrice { amount } }
         options { name optionValues { name swatch { color } } }
         images(first: 20) { nodes { url altText } }
-        variants(first: 100) { nodes { id availableForSale selectedOptions { name value } } }
+        variants(first: 100) { nodes { id availableForSale price { amount } selectedOptions { name value } } }
       }
     }
   }`;
@@ -134,6 +134,7 @@ function toProduct(en: ShopifyProduct, fr: ShopifyProduct, ar: ShopifyProduct): 
       color: hexOf(v.selectedOptions.find((o) => COLOR_OPTION.test(o.name))?.value ?? ""),
       size: v.selectedOptions.find((o) => SIZE_OPTION.test(o.name))?.value ?? "One size",
       available: v.availableForSale,
+      price: Number(v.price.amount),
     })),
   };
 }

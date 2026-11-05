@@ -21,7 +21,7 @@ export type Product = {
   available: boolean;
   createdAt: string; // ISO date
   // Shopify only: one per colour × size, needed to create a Shopify cart at checkout.
-  variants?: { id: string; color: string; size: string; available: boolean }[];
+  variants?: { id: string; color: string; size: string; available: boolean; price: number }[];
 };
 
 export type Review = {

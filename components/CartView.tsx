@@ -21,6 +21,7 @@ export type CartProduct = {
   image: string;
   available: boolean;
   colors: Record<string, { name: string; image: string }>; // keyed by colour code
+  variantPrices: Record<string, number>; // keyed by "colourCode|size"
 };
 
 export default function CartView({ products }: { products: Record<string, CartProduct> }) {
@@ -73,10 +74,13 @@ export default function CartView({ products }: { products: Record<string, CartPr
     }
   };
 
+  const unitPrice = (r: { color: string; size: string; product: CartProduct }) =>
+    r.product.variantPrices[`${r.color}|${r.size}`] ?? r.product.price;
+
   // Lines whose product no longer exists are skipped.
   const rows = lines.flatMap((l) => (products[l.handle] ? [{ ...l, product: products[l.handle] }] : []));
   const count = rows.reduce((n, r) => n + r.qty, 0);
-  const subtotal = rows.reduce((sum, r) => sum + r.qty * r.product.price, 0);
+  const subtotal = rows.reduce((sum, r) => sum + r.qty * unitPrice(r), 0);
 
   if (rows.length === 0) {
     return (
@@ -104,7 +108,7 @@ export default function CartView({ products }: { products: Record<string, CartPr
                   <Link href={`/products/${r.handle}`} className="text-lg font-medium tracking-tight hover:underline hover:underline-offset-4">
                     {r.product.title}
                   </Link>
-                  <p className="shrink-0 tabular-nums">{formatPrice(r.qty * r.product.price, locale)}</p>
+                  <p className="shrink-0 tabular-nums">{formatPrice(r.qty * unitPrice(r), locale)}</p>
                 </div>
                 <p className="mt-1 text-sm text-brown-700">
                   {t("size")}: {r.size === "One size" ? tp("oneSize") : r.size}

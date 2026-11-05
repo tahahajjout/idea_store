@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProduct } from "@/lib/catalog";
 import { getReviews } from "@/lib/reviews";
-import { formatPrice, pick } from "@/lib/format";
+import { pick } from "@/lib/format";
 import type { Locale } from "@/lib/types";
 import ProductDetail from "@/components/ProductDetail";
 import Reviews from "@/components/Reviews";
@@ -32,7 +32,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
       <ProductDetail
         handle={product.handle}
         title={pick(product.title, locale)}
-        price={formatPrice(product.price, locale)}
+        price={product.price}
+        variants={(product.variants ?? []).map(({ color, size, price }) => ({ color, size, price }))}
         description={pick(product.description, locale)}
         images={images}
         colors={colors}
