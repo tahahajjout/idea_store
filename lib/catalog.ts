@@ -20,6 +20,24 @@ export async function getProduct(handle: string): Promise<Product | null> {
   return (await getProducts()).find((p) => p.handle === handle) ?? null;
 }
 
+// "You may also like": same type first, then a shared colour, then a close price; newest on ties.
+export async function getSimilarProducts(handle: string, limit = 8): Promise<Product[]> {
+  const all = await getProducts();
+  const current = all.find((p) => p.handle === handle);
+  if (!current) return [];
+  const colors = new Set(current.colors.map((c) => c.hex));
+  const score = (p: Product) =>
+    (p.type === current.type ? 4 : 0) +
+    (p.colors.some((c) => colors.has(c.hex)) ? 2 : 0) +
+    (Math.abs(p.price - current.price) <= current.price * 0.3 ? 1 : 0);
+  return all
+    .filter((p) => p.handle !== handle)
+    .map((p, i) => ({ p, s: score(p), i })) // i keeps newest-first order on ties
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, limit)
+    .map(({ p }) => p);
+}
+
 export async function searchProducts(query: string): Promise<Product[]> {
   const q = query.trim().toLocaleLowerCase();
   if (!q) return [];

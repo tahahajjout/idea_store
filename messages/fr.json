@@ -51,7 +51,10 @@
     "addedTitle": "Ajouté à votre panier",
     "viewCart": "Voir le panier",
     "keepShopping": "Continuer mes achats",
-    "adding": "Ajout…"
+    "adding": "Ajout…",
+    "similar": "Vous aimerez aussi",
+    "railPrev": "Produits précédents",
+    "railNext": "Plus de produits"
   },
   "reviews": {
     "title": "Avis clients",

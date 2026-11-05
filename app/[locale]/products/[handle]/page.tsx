@@ -1,12 +1,14 @@
 import { getLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getProduct } from "@/lib/catalog";
+import { getProduct, getSimilarProducts } from "@/lib/catalog";
+import { toCard } from "@/lib/card";
 import { getReviews } from "@/lib/reviews";
 import { pick } from "@/lib/format";
 import type { Locale } from "@/lib/types";
 import ProductDetail from "@/components/ProductDetail";
 import Reviews from "@/components/Reviews";
+import ProductRail from "@/components/ProductRail";
 
 type Props = PageProps<"/[locale]/products/[handle]">;
 
@@ -42,6 +44,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
         available={product.available}
       />
       <Reviews handle={product.handle} seed={await getReviews(product.handle)} />
+      <ProductRail products={(await getSimilarProducts(product.handle)).map((p) => toCard(p, locale))} />
     </>
   );
 }

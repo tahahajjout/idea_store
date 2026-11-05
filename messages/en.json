@@ -51,7 +51,10 @@
     "addedTitle": "Added to your cart",
     "viewCart": "View cart",
     "keepShopping": "Keep shopping",
-    "adding": "Adding…"
+    "adding": "Adding…",
+    "similar": "You may also like",
+    "railPrev": "Previous products",
+    "railNext": "More products"
   },
   "reviews": {
     "title": "Customer feedback",
