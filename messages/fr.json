@@ -13,7 +13,8 @@
     "noResults": "Aucun produit pour « {q} ».",
     "seeAll": "Voir tous les résultats pour « {q} »",
     "search": "Rechercher",
-    "closeSearch": "Fermer la recherche"
+    "closeSearch": "Fermer la recherche",
+    "clear": "Effacer"
   },
   "nav": {
     "label": "Principal",

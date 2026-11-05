@@ -13,7 +13,8 @@
     "noResults": "Nothing matches “{q}”.",
     "seeAll": "See all results for “{q}”",
     "search": "Search",
-    "closeSearch": "Close search"
+    "closeSearch": "Close search",
+    "clear": "Clear"
   },
   "nav": {
     "label": "Main",

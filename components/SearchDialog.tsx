@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -21,6 +21,7 @@ export default function SearchDialog({ items }: { items: SearchItem[] }) {
   const router = useRouter();
   const { show, close, dialogProps } = useDialog();
   const [query, setQuery] = useState("");
+  const input = useRef<HTMLInputElement>(null);
   const [debounced, setDebounced] = useState("");
 
   useEffect(() => {
@@ -62,6 +63,7 @@ export default function SearchDialog({ items }: { items: SearchItem[] }) {
             </label>
             <SearchIcon />
             <input
+              ref={input}
               id="site-search-input"
               name="q"
               type="search"
@@ -73,6 +75,19 @@ export default function SearchDialog({ items }: { items: SearchItem[] }) {
               placeholder={t("searchPlaceholder")}
               className="h-14 flex-1 bg-transparent text-xl text-ink outline-none placeholder:text-brown-700 md:text-2xl"
             />
+            {/* Our own "Clear" (the browser's built-in × is hidden in CSS): an × here would look like "close". */}
+            {query && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  input.current?.focus();
+                }}
+                className="animate-fade h-10 shrink-0 rounded-full px-3 text-sm text-ink underline decoration-1 underline-offset-4 transition hover:bg-brown-900/10"
+              >
+                {t("clear")}
+              </button>
+            )}
             <button
               type="button"
               onClick={close}

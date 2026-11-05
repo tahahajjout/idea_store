@@ -307,6 +307,13 @@ html[dir="rtl"] .loader-line {
   animation-delay: 0.3s;
 }
 
+/* Hide the browser's own clear (×) button in search fields: the site shows a "Clear" text button. */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
