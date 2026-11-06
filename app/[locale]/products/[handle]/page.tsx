@@ -35,7 +35,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
         handle={product.handle}
         title={pick(product.title, locale)}
         price={product.price}
-        variants={(product.variants ?? []).map(({ color, size, price }) => ({ color, size, price }))}
+        variants={(product.variants ?? []).map(({ color, size, price, available }) => ({ color, size, price, available }))}
         description={pick(product.description, locale)}
         images={images}
         colors={colors}

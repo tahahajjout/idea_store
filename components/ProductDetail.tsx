@@ -14,7 +14,7 @@ type Props = {
   handle: string;
   title: string;
   price: number; // lowest price; the shown price follows the chosen variant
-  variants: { color: string; size: string; price: number }[];
+  variants: { color: string; size: string; price: number; available: boolean }[];
   description: string;
   images: Img[];
   colors: Color[];
@@ -26,8 +26,19 @@ type Props = {
 // Holds the chosen colour so the gallery shows that colour's photos.
 export default function ProductDetail({ handle, title, price, variants, description, images, colors, initialColor, sizes, available }: Props) {
   const locale = useLocale() as Locale;
-  const [size, setSize] = useState(sizes[0]);
   const [color, setColor] = useState(colors.find((c) => c.hex === initialColor) ?? colors[0]);
+  // Stock per colour + size (Shopify). Demo data has no variants: the product flag decides.
+  const inStock = (hex: string | undefined, s: string) =>
+    variants.length === 0 ? available : variants.some((v) => v.color === (hex ?? "") && v.size === s && v.available);
+  const firstInStock = (hex: string | undefined) => sizes.find((s) => inStock(hex, s)) ?? sizes[0];
+  const [size, setSize] = useState(() => firstInStock(color?.hex));
+
+  // A new colour keeps the chosen size if it's in stock in that colour, else moves to one that is.
+  const changeColor = (name: string) => {
+    const next = colors.find((c) => c.name === name) ?? colors[0];
+    setColor(next);
+    if (!inStock(next?.hex, size)) setSize(firstInStock(next?.hex));
+  };
   const shown = images.filter((img) => img.color === color?.hex);
 
   return (
@@ -48,8 +59,9 @@ export default function ProductDetail({ handle, title, price, variants, descript
             onSizeChange={setSize}
             colors={colors}
             color={color?.name ?? ""}
-            onColorChange={(name) => setColor(colors.find((c) => c.name === name) ?? colors[0])}
-            available={available}
+            onColorChange={changeColor}
+            available={inStock(color?.hex, size)}
+            sizeInStock={(s) => inStock(color?.hex, s)}
           />
         </div>
       </div>

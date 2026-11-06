@@ -21,6 +21,7 @@ export default function ProductOptions({
   color,
   onColorChange,
   available,
+  sizeInStock,
 }: {
   handle: string;
   sizes: string[];
@@ -29,7 +30,8 @@ export default function ProductOptions({
   colors: Color[];
   color: string;
   onColorChange: (name: string) => void;
-  available: boolean;
+  available: boolean; // the selected colour + size
+  sizeInStock: (size: string) => boolean; // for the selected colour
 }) {
   const t = useTranslations("product");
   const [status, setStatus] = useState<Status>("idle");
@@ -76,10 +78,11 @@ export default function ProductOptions({
           {sizes.map((s) => (
             <label
               key={s}
-              className="grid h-11 cursor-pointer place-items-center rounded-lg px-3 text-sm ring-1 ring-ink/20 transition hover:ring-ink/60 active:scale-95 has-checked:bg-brown-900 has-checked:text-cream has-checked:ring-brown-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+              className="grid h-11 cursor-pointer place-items-center rounded-lg px-3 text-sm ring-1 ring-ink/20 transition hover:ring-ink/60 active:scale-95 has-checked:bg-brown-900 has-checked:text-cream has-checked:ring-brown-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink has-disabled:cursor-not-allowed has-disabled:text-ink/40 has-disabled:line-through has-disabled:ring-ink/10 has-disabled:hover:ring-ink/10 has-disabled:active:scale-100"
             >
-              <input type="radio" name="size" value={s} checked={size === s} onChange={() => onSizeChange(s)} className="sr-only" />
+              <input type="radio" name="size" value={s} checked={size === s} onChange={() => onSizeChange(s)} disabled={!sizeInStock(s)} className="sr-only" />
               {s === "One size" ? t("oneSize") : s}
+              {!sizeInStock(s) && <span className="sr-only"> ({t("soldOut")})</span>}
             </label>
           ))}
         </div>
