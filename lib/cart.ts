@@ -71,3 +71,27 @@ export function setQty(line: Omit<CartLine, "qty">, qty: number) {
       : lines.map((l) => (sameLine(l, line) ? { ...l, qty: Math.min(MAX_QTY, qty) } : l)),
   );
 }
+
+// After a Shopify order: the visitor comes back with ?checkout=done (see shopify/theme-redirect.liquid).
+// Only a browser that really started a checkout empties its cart, so a shared link can't clear anyone's.
+const CHECKOUT_FLAG = "idea-checkout-started";
+
+export function markCheckoutStarted() {
+  try {
+    localStorage.setItem(CHECKOUT_FLAG, String(Date.now()));
+  } catch {
+    // Storage blocked: the cart simply won't auto-empty after the order.
+  }
+}
+
+// Returns true when the cart was emptied because an order was just completed.
+export function finishCheckout(): boolean {
+  try {
+    if (!localStorage.getItem(CHECKOUT_FLAG)) return false;
+    localStorage.removeItem(CHECKOUT_FLAG);
+  } catch {
+    return false;
+  }
+  write([]);
+  return true;
+}

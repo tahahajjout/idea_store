@@ -131,7 +131,10 @@
     "checkoutDemo": "Le paiement ne fait pas encore partie de cette démo.",
     "items": "{count, plural, one {# article} other {# articles}}",
     "redirecting": "Ouverture du paiement sécurisé…",
-    "checkoutError": "Impossible d'ouvrir le paiement. Vérifiez votre connexion et réessayez."
+    "checkoutError": "Impossible d'ouvrir le paiement. Vérifiez votre connexion et réessayez.",
+    "orderPlaced": "Merci, votre commande est confirmée",
+    "orderPlacedBody": "Un e-mail de confirmation arrive. Votre panier a été vidé.",
+    "dismiss": "Fermer"
   },
   "shop": {
     "title": "Tout voir",

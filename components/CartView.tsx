@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { setQty } from "@/lib/cart";
+import { markCheckoutStarted, setQty } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { MAX_QTY } from "@/lib/validation";
 import type { Locale } from "@/lib/types";
@@ -68,6 +68,7 @@ export default function CartView({ products }: { products: Record<string, CartPr
       if (res.status === 501) return setCheckout("demo"); // no Shopify keys: demo mode
       const data: { url?: string } = await res.json();
       if (!res.ok || !data.url?.startsWith("https://")) throw new Error();
+      markCheckoutStarted();
       window.location.assign(data.url);
     } catch {
       setCheckout("error");

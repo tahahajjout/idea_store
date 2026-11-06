@@ -1,0 +1,20 @@
+  {%- comment -%}
+    Sends every visit to Shopify's built-in Online Store pages to the real site, in the same
+    language. Coming back from the order confirmation page adds ?checkout=done, so the site
+    empties the cart and thanks the customer.
+
+    Where: Shopify admin → Online Store → Themes → ⋯ (current theme) → Edit code →
+    layout/theme.liquid → paste this right after the opening <head> tag → Save.
+    Change SITE when the real domain is live.
+  {%- endcomment -%}
+  {%- unless request.design_mode -%}
+  <script>
+    (function () {
+      var SITE = "https://tahahajjout-ideastore.vercel.app";
+      var match = location.pathname.match(/^\/(fr|ar)(\/|$)/);
+      var locale = match ? match[1] : "en";
+      var fromCheckout = /\/(thank-you|thank_you|orders)\b/.test(document.referrer);
+      location.replace(SITE + "/" + locale + (fromCheckout ? "?checkout=done" : ""));
+    })();
+  </script>
+  {%- endunless -%}

@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import ScrollBackground from "@/components/ScrollBackground";
 import SmoothScroll from "@/components/SmoothScroll";
 import Intro from "@/components/Intro";
+import CheckoutDone from "@/components/CheckoutDone";
 import "../globals.css";
 
 const latin = Instrument_Sans({ subsets: ["latin"], variable: "--font-latin" });
@@ -57,6 +58,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <Header searchIndex={searchIndex} />
           <main id="main">{children}</main>
           <Footer />
+          <CheckoutDone />
         </NextIntlClientProvider>
       </body>
     </html>

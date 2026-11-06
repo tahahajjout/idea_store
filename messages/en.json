@@ -131,7 +131,10 @@
     "checkoutDemo": "Checkout isn't part of this demo yet.",
     "items": "{count, plural, one {# item} other {# items}}",
     "redirecting": "Opening secure checkout…",
-    "checkoutError": "Couldn't open checkout. Check your connection and try again."
+    "checkoutError": "Couldn't open checkout. Check your connection and try again.",
+    "orderPlaced": "Thank you, your order is confirmed",
+    "orderPlacedBody": "A confirmation email is on its way. Your cart has been emptied.",
+    "dismiss": "Close"
   },
   "shop": {
     "title": "Shop all",
