@@ -32,21 +32,32 @@ export default function Intro() {
 
     setScrollLocked(true);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let tl: gsap.core.Timeline;
+    // ~2.2 s in total: the page is usually ready before that, so the intro must not hold it back.
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ onComplete: finish });
+      tl = gsap.timeline({ onComplete: finish });
       if (reduce) {
         // No travel: the name fades in, holds, and the curtain fades away.
-        tl.from("[data-word]", { opacity: 0, duration: 0.6 })
-          .to(el, { opacity: 0, duration: 0.6 }, "+=0.9");
+        tl.from("[data-word]", { opacity: 0, duration: 0.5 })
+          .to(el, { opacity: 0, duration: 0.5 }, "+=0.5");
       } else {
-        tl.from("[data-letter]", { yPercent: 110, duration: 1.1, stagger: 0.12, ease: "power4.out", delay: 0.2 })
-          .from("[data-line]", { scaleX: 0, duration: 1.1, ease: "power3.inOut" }, "-=0.6")
-          .to("[data-word]", { yPercent: -30, opacity: 0, duration: 0.7, ease: "power3.in" }, "+=0.6")
-          .to(el, { yPercent: -100, duration: 1.1, ease: "power4.inOut" }, "-=0.3");
+        tl.from("[data-letter]", { yPercent: 110, duration: 0.8, stagger: 0.08, ease: "power4.out", delay: 0.1 })
+          .from("[data-line]", { scaleX: 0, duration: 0.7, ease: "power3.inOut" }, "-=0.5")
+          .to("[data-word]", { yPercent: -30, opacity: 0, duration: 0.4, ease: "power3.in" }, "+=0.1")
+          .to(el, { yPercent: -100, duration: 0.7, ease: "power4.inOut" }, "-=0.3");
       }
     }, el);
 
-    return () => ctx.revert();
+    // Any click, tap or key skips straight to the site.
+    const skip = () => tl.progress(1);
+    window.addEventListener("pointerdown", skip, { once: true });
+    window.addEventListener("keydown", skip, { once: true });
+
+    return () => {
+      window.removeEventListener("pointerdown", skip);
+      window.removeEventListener("keydown", skip);
+      ctx.revert();
+    };
   }, []);
 
   return (

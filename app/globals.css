@@ -69,13 +69,13 @@
 }
 
 /* Opening curtain: shown only while <html> has `intro` (first visit, set before paint).
-   If the script never takes over, it fades out on its own after 7 s (the animation takes ~4.5 s). */
+   If the script never takes over, it fades out on its own after 4 s (the animation takes ~2.2 s). */
 .intro-curtain {
   display: none;
 }
 html.intro .intro-curtain {
   display: grid;
-  animation: curtain-fallback 400ms 7s forwards;
+  animation: curtain-fallback 400ms 4s forwards;
 }
 html.intro {
   overflow: hidden;
