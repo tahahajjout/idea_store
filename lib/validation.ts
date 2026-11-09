@@ -23,10 +23,12 @@ export const supportSchema = z.object({
 
 // One cart line as kept in localStorage (untrusted when read back).
 export const MAX_QTY = 10;
+const NO_CONTROL = /^\P{Cc}*$/u;
 export const cartLineSchema = z.object({
-  handle: z.string().max(100),
-  size: z.string().max(30),
-  color: z.string().max(60),
+  // No control characters: these values end up in server logs (newlines would forge log lines).
+  handle: z.string().max(100).regex(NO_CONTROL),
+  size: z.string().max(30).regex(NO_CONTROL),
+  color: z.string().max(60).regex(NO_CONTROL),
   qty: z.number().int().min(1).max(MAX_QTY),
 });
 

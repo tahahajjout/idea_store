@@ -49,9 +49,10 @@ export default function ProductDetail({ handle, title, price, variants, descript
       {/* Sticky glass panel beside the images on desktop; under them on phones. */}
       <div className="md:col-span-5 md:px-6">
         <div className="glass animate-rise mx-2 mt-6 rounded-3xl p-6 md:sticky md:top-28 md:mx-0 md:mt-28 md:p-8">
-          <h1 className="text-3xl leading-tight font-medium tracking-tight md:text-4xl">{title}</h1>
+          {/* dir="auto": text not yet translated (English inside Arabic pages) keeps its own direction. */}
+          <h1 dir="auto" className="text-3xl leading-tight font-medium tracking-tight md:text-4xl">{title}</h1>
           <p className="mt-2 text-lg tabular-nums">{formatPrice(variantPrice({ price, variants }, color?.hex, size), locale)}</p>
-          <p className="mt-5 max-w-[55ch] text-base leading-relaxed">{description}</p>
+          <p dir="auto" className="mt-5 max-w-[55ch] text-base leading-relaxed">{description}</p>
           <ProductOptions
             handle={handle}
             sizes={sizes}

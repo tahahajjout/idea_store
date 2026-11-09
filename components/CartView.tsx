@@ -22,6 +22,7 @@ export type CartProduct = {
   available: boolean;
   colors: Record<string, { name: string; image: string }>; // keyed by colour code
   variantPrices: Record<string, number>; // keyed by "colourCode|size"
+  inStock: string[]; // "colourCode|size" of variants in stock; empty for demo data (no variants)
 };
 
 export default function CartView({ products }: { products: Record<string, CartProduct> }) {
@@ -63,7 +64,7 @@ export default function CartView({ products }: { products: Record<string, CartPr
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ locale, lines }),
+        body: JSON.stringify({ locale, lines: buyable.map(({ handle, size, color, qty }) => ({ handle, size, color, qty })) }),
       });
       if (res.status === 501) return setCheckout("demo"); // no Shopify keys: demo mode
       const data: { url?: string } = await res.json();
@@ -78,10 +79,17 @@ export default function CartView({ products }: { products: Record<string, CartPr
   const unitPrice = (r: { color: string; size: string; product: CartProduct }) =>
     r.product.variantPrices[`${r.color}|${r.size}`] ?? r.product.price;
 
-  // Lines whose product no longer exists are skipped.
-  const rows = lines.flatMap((l) => (products[l.handle] ? [{ ...l, product: products[l.handle] }] : []));
-  const count = rows.reduce((n, r) => n + r.qty, 0);
-  const subtotal = rows.reduce((sum, r) => sum + r.qty * unitPrice(r), 0);
+  // Lines whose product no longer exists are skipped. Lines that sold out since they were added
+  // stay visible (marked sold out) but are left out of the total and the checkout.
+  const rows = lines.flatMap((l) => {
+    const product = products[l.handle];
+    if (!product) return [];
+    const sellable = product.available && (product.inStock.length === 0 || product.inStock.includes(`${l.color}|${l.size}`));
+    return [{ ...l, product, sellable }];
+  });
+  const buyable = rows.filter((r) => r.sellable);
+  const count = buyable.reduce((n, r) => n + r.qty, 0);
+  const subtotal = buyable.reduce((sum, r) => sum + r.qty * unitPrice(r), 0);
 
   if (rows.length === 0) {
     return (
@@ -100,7 +108,7 @@ export default function CartView({ products }: { products: Record<string, CartPr
         {rows.map((r) => {
           const key = { handle: r.handle, size: r.size, color: r.color };
           return (
-            <li key={`${r.handle}-${r.size}-${r.color}`} className="glass animate-rise flex gap-4 rounded-3xl p-3 md:p-4">
+            <li key={`${r.handle}-${r.size}-${r.color}`} className={`glass animate-rise flex gap-4 rounded-3xl p-3 md:p-4 ${r.sellable ? "" : "opacity-60"}`}>
               <Link href={`/products/${r.handle}`} className="shrink-0">
                 <Image src={r.product.colors[r.color]?.image ?? r.product.image} alt="" width={240} height={320} className="aspect-[3/4] w-24 rounded-2xl object-cover md:w-28" />
               </Link>
@@ -109,7 +117,7 @@ export default function CartView({ products }: { products: Record<string, CartPr
                   <Link href={`/products/${r.handle}`} className="text-lg font-medium tracking-tight hover:underline hover:underline-offset-4">
                     {r.product.title}
                   </Link>
-                  <p className="shrink-0 tabular-nums">{formatPrice(r.qty * unitPrice(r), locale)}</p>
+                  <p className="shrink-0 tabular-nums">{r.sellable ? formatPrice(r.qty * unitPrice(r), locale) : tp("soldOut")}</p>
                 </div>
                 <p className="mt-1 text-sm text-brown-700">
                   {t("size")}: {r.size === "One size" ? tp("oneSize") : r.size}
@@ -151,8 +159,8 @@ export default function CartView({ products }: { products: Record<string, CartPr
         <button
           type="button"
           onClick={goToCheckout}
-          disabled={checkout === "loading"}
-          className={`${buttonClass} mt-6 w-full disabled:cursor-wait disabled:opacity-80`}
+          disabled={checkout === "loading" || buyable.length === 0}
+          className={`${buttonClass} mt-6 w-full disabled:opacity-60 ${checkout === "loading" ? "cursor-wait" : ""}`}
         >
           {checkout === "loading" ? (
             <span className="inline-flex items-center gap-3">
