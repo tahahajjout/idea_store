@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import imageLoader from "@/lib/image-loader";
 import ProductImage from "./ProductImage";
 
 type Img = { src: string; alt: string; color?: string };
@@ -63,6 +64,9 @@ export default function ProductGallery({ handle, images, variant }: { handle: st
               alt={img.alt}
               {...mainImageSize}
               priority={i === 0}
+              // The card-sized photo (usually already cached from the grid) shows at once
+              // underneath, so the big one never leaves an empty box while it downloads.
+              style={i === active ? { backgroundImage: `url("${imageLoader({ src: img.src, width: 480 })}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
               aria-hidden={i !== active}
               className={`relative col-start-1 row-start-1 size-full object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
