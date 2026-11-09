@@ -8,6 +8,8 @@ import ProductImage from "./ProductImage";
 type Img = { src: string; alt: string; color?: string };
 
 const SWIPE_PX = 40;
+// Shared with the preloading in ProductDetail, so both ask for the same file.
+export const mainImageSize = { width: 1200, height: 1600, sizes: "(min-width: 768px) 50vw, 100vw" };
 
 // Main image on top, every photo as a thumbnail underneath.
 // All photos are stacked in one cell; switching crossfades them (opacity + a slight zoom).
@@ -59,10 +61,8 @@ export default function ProductGallery({ handle, images, variant }: { handle: st
             <Image
               src={img.src}
               alt={img.alt}
-              width={1200}
-              height={1600}
+              {...mainImageSize}
               priority={i === 0}
-              sizes="(min-width: 768px) 50vw, 100vw"
               aria-hidden={i !== active}
               className={`relative col-start-1 row-start-1 size-full object-cover transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 i === active ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"

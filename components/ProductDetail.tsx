@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { getImageProps } from "next/image";
 import { useLocale } from "next-intl";
 import { formatPrice, variantPrice } from "@/lib/format";
 import type { Locale } from "@/lib/types";
-import ProductGallery from "./ProductGallery";
+import ProductGallery, { mainImageSize } from "./ProductGallery";
 import ProductOptions from "./ProductOptions";
 
 type Img = { src: string; alt: string; color?: string };
@@ -40,6 +41,23 @@ export default function ProductDetail({ handle, title, price, variants, descript
     if (!inStock(next?.hex, size)) setSize(firstInStock(next?.hex));
   };
   const shown = images.filter((img) => img.color === color?.hex);
+
+  // Once the page has loaded, fetch each other colour's first photo in the background,
+  // so switching colour shows it at once. Same srcset as the gallery = same cached file.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      for (const c of colors) {
+        const src = images.find((img) => img.color === c.hex)?.src;
+        if (!src) continue;
+        const { props } = getImageProps({ src, alt: "", ...mainImageSize });
+        const img = new window.Image();
+        img.sizes = props.sizes ?? "";
+        img.srcset = props.srcSet ?? "";
+        img.src = props.src;
+      }
+    }, 1500);
+    return () => clearTimeout(id);
+  }, [colors, images]);
 
   return (
     <div className="md:grid md:grid-cols-12">

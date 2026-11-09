@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Self-contained server in .next/standalone, used by the Docker image.
   output: "standalone",
-  // ponytail: no image optimizer on the free Workers plan; Shopify's CDN resizes later.
-  images: { unoptimized: true },
+  // No image server: Shopify's CDN does the resizing (see lib/image-loader.ts).
+  images: { loader: "custom", loaderFile: "./lib/image-loader.ts" },
   // This is all next-intl's createNextIntlPlugin() does for this project. Its plugin also
   // loads @swc/core, whose native binary Windows Smart App Control blocks, so we set it here.
   turbopack: { resolveAlias: { "next-intl/config": "./i18n/request.ts" } },
