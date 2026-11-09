@@ -74,13 +74,14 @@ export default function ProductOptions({
 
       <fieldset>
         <legend className="text-sm">{t("size")}</legend>
-        <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {sizes.map((s) => (
             <label
               key={s}
-              className="grid h-11 cursor-pointer place-items-center rounded-lg px-3 text-sm ring-1 ring-ink/20 transition hover:ring-ink/60 active:scale-95 has-checked:bg-brown-900 has-checked:text-cream has-checked:ring-brown-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink has-disabled:cursor-not-allowed has-disabled:text-ink/40 has-disabled:line-through has-disabled:ring-ink/10 has-disabled:hover:ring-ink/10 has-disabled:active:scale-100"
+              className="grid h-11 min-w-14 cursor-pointer place-items-center rounded-lg px-4 text-sm whitespace-nowrap ring-1 ring-ink/20 transition hover:ring-ink/60 active:scale-95 has-checked:bg-brown-900 has-checked:text-cream has-checked:ring-brown-900 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink has-disabled:cursor-not-allowed has-disabled:text-ink/55 has-disabled:line-through has-disabled:ring-ink/15 has-disabled:hover:ring-ink/15 has-disabled:active:scale-100"
             >
-              <input type="radio" name="size" value={s} checked={size === s} onChange={() => onSizeChange(s)} disabled={!sizeInStock(s)} className="sr-only" />
+              {/* A sold-out size is never shown as chosen. */}
+              <input type="radio" name="size" value={s} checked={size === s && sizeInStock(s)} onChange={() => onSizeChange(s)} disabled={!sizeInStock(s)} className="sr-only" />
               {s === "One size" ? t("oneSize") : s}
               {!sizeInStock(s) && <span className="sr-only"> ({t("soldOut")})</span>}
             </label>

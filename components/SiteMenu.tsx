@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { locales } from "@/lib/types";
 import { useDialog } from "./useDialog";
-import { CloseIcon, DotsIcon } from "./icons";
+import { CloseIcon, MenuIcon } from "./icons";
 
 export default function SiteMenu() {
   const t = useTranslations();
@@ -30,7 +30,7 @@ export default function SiteMenu() {
         aria-label={t("header.openMenu")}
         className="grid size-12 place-items-center justify-self-start rounded-full text-brown-900 transition hover:bg-brown-900/10 active:scale-95"
       >
-        <DotsIcon />
+        <MenuIcon />
       </button>
 
       <dialog

@@ -1,12 +1,10 @@
 // Small UI icons. Decorative: the button around each one carries the label.
 const base = { width: 22, height: 22, viewBox: "0 0 24 24", "aria-hidden": true } as const;
 
-export function DotsIcon() {
+export function MenuIcon() {
   return (
-    <svg {...base} fill="currentColor">
-      <circle cx="12" cy="5" r="1.8" />
-      <circle cx="12" cy="12" r="1.8" />
-      <circle cx="12" cy="19" r="1.8" />
+    <svg {...base} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+      <path d="M4 7h16M4 12h16M4 17h16" />
     </svg>
   );
 }
