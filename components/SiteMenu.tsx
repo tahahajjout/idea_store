@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { locales } from "@/lib/types";
 import { useDialog } from "./useDialog";
+import { useSwipeToClose } from "./useSwipeToClose";
 import { CloseIcon, MenuIcon } from "./icons";
 
 export default function SiteMenu() {
@@ -11,6 +12,7 @@ export default function SiteMenu() {
   const locale = useLocale();
   const pathname = usePathname();
   const { open, show, close, dialogProps } = useDialog();
+  const swipe = useSwipeToClose(close);
 
   const links = [
     { href: "/", label: t("nav.home") },
@@ -37,7 +39,8 @@ export default function SiteMenu() {
         id="site-menu"
         aria-label={t("nav.label")}
         {...dialogProps}
-        className="panel panel-side glass w-[min(24rem,88vw)] p-0"
+        {...swipe}
+        className="panel panel-side glass w-[min(24rem,88vw)] touch-pan-y p-0"
       >
         <div className="flex h-full flex-col px-4 pt-2 pb-8 md:px-8">
           <button

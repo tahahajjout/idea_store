@@ -48,7 +48,8 @@ export default function ProductCard({ product, priority }: { product: CardProduc
           <span className="glass absolute start-2 top-2 rounded-full px-3 py-1 text-xs">{t("soldOut")}</span>
         )}
       </div>
-      <div className="mt-3 flex items-baseline justify-between gap-3 text-sm">
+      {/* Narrow cards (3 per row on phones): the price drops under the name instead of colliding. */}
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm">
         <span className="text-fg">{product.title}</span>
         <span className="shrink-0 text-fg tabular-nums opacity-80">{product.price}</span>
       </div>

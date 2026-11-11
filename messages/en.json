@@ -140,6 +140,7 @@
     "title": "Shop all",
     "filters": "Filters",
     "closeFilters": "Close filters",
+    "dense": "More products per row",
     "type": "Type",
     "price": "Price",
     "color": "Color",

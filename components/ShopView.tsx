@@ -10,7 +10,7 @@ import ProductGrid from "./ProductGrid";
 import FilterPanel from "./FilterPanel";
 import FilterGroups from "./FilterGroups";
 import { useDialog } from "./useDialog";
-import { CloseIcon } from "./icons";
+import { CloseIcon, GridIcon } from "./icons";
 
 gsap.registerPlugin(Flip);
 
@@ -35,6 +35,7 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
   const t = useTranslations();
   const [filters, setFilters] = useState(initial);
   const [sidebar, setSidebar] = useState(false);
+  const [dense, setDense] = useState(false);
   const { show, close, dialogProps } = useDialog();
   const flipState = useRef<Flip.FlipState | null>(null);
 
@@ -53,7 +54,7 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
       ease: "power3.inOut",
       onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }),
     });
-  }, [filters, sidebar]);
+  }, [filters, sidebar, dense]);
 
   const update = (next: Filters) => {
     capture();
@@ -124,6 +125,19 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
         <p className="shrink-0 text-sm whitespace-nowrap text-fg tabular-nums" aria-live="polite">
           {t("shop.count", { count: visible.length })}
         </p>
+
+        <button
+          type="button"
+          onClick={() => {
+            capture();
+            setDense((d) => !d);
+          }}
+          aria-pressed={dense}
+          aria-label={t("shop.dense")}
+          className="glass grid size-11 shrink-0 place-items-center rounded-full transition hover:bg-cream active:scale-95"
+        >
+          <GridIcon cols={dense ? 2 : 3} />
+        </button>
       </div>
 
       <div className="mt-8 md:flex md:items-start md:gap-6">
@@ -146,7 +160,7 @@ export default function ShopView({ items, options, initial }: { items: ShopItem[
 
         <div className="min-w-0 flex-1">
           {visible.length > 0 ? (
-            <ProductGrid products={visible.map((i) => cardFor(i, filters.color))} flip />
+            <ProductGrid products={visible.map((i) => cardFor(i, filters.color))} flip dense={dense} />
           ) : (
             <p className="glass animate-fade rounded-3xl p-6 text-base">{t("shop.empty")}</p>
           )}

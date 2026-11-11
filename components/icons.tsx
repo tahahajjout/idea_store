@@ -9,6 +9,17 @@ export function MenuIcon() {
   );
 }
 
+// A grid of `cols` columns: shows the layout the density button switches to.
+export function GridIcon({ cols }: { cols: 2 | 3 }) {
+  const xs = cols === 2 ? [4, 13] : [3.5, 10, 16.5];
+  const w = cols === 2 ? 7 : 4;
+  return (
+    <svg {...base} fill="none" stroke="currentColor" strokeWidth="1.6">
+      {xs.flatMap((x) => [4, 13].map((y) => <rect key={`${x}-${y}`} x={x} y={y} width={w} height="7" rx="1" />))}
+    </svg>
+  );
+}
+
 export function CloseIcon() {
   return (
     <svg {...base} fill="none" stroke="currentColor" strokeWidth="1.6">
